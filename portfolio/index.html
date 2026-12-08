@@ -9,6 +9,8 @@
 
 <body>
 
+  <!-- INTRO COMPASS -->
+
   <main id="intro">
 
     <canvas id="starfield"></canvas>
@@ -37,7 +39,6 @@
       </g>
     </svg>
 
-    <!-- Closed pocket compass -->
     <button id="compass" type="button" aria-label="Open compass">
 
       <span class="chain"></span>
@@ -48,22 +49,36 @@
 
       <span class="hinge"></span>
 
-      <!-- Cover -->
       <span class="lid">
         <span class="lid-ring"></span>
-        <span class="lid-name">Michelle<br>Lin</span>
+
+        <span class="lid-name">
+          Michelle<br>
+          Lin
+        </span>
       </span>
 
-      <!-- Compass body -->
       <span class="compass-case">
         <span class="case-ring"></span>
         <span class="latch"></span>
 
-        <!-- Mini compass is inside the body -->
+        <!-- Static miniature compass -->
         <span class="mini-compass">
           <svg viewBox="0 0 120 120">
-            <circle class="mini-outer" cx="60" cy="60" r="52"></circle>
-            <circle class="mini-inner" cx="60" cy="60" r="43"></circle>
+
+            <circle
+              class="mini-outer"
+              cx="60"
+              cy="60"
+              r="52">
+            </circle>
+
+            <circle
+              class="mini-inner"
+              cx="60"
+              cy="60"
+              r="43">
+            </circle>
 
             <path
               class="mini-needle mini-north"
@@ -75,20 +90,29 @@
               d="M60 102 L68 60 L60 66 L52 60 Z">
             </path>
 
-            <circle class="mini-centre" cx="60" cy="60" r="7"></circle>
+            <circle
+              class="mini-centre"
+              cx="60"
+              cy="60"
+              r="7">
+            </circle>
 
             <text x="60" y="31">N</text>
             <text x="94" y="64">E</text>
             <text x="60" y="98">S</text>
             <text x="26" y="64">W</text>
+
           </svg>
         </span>
       </span>
 
     </button>
 
-    <!-- Large celestial compass -->
-    <div class="celestial-compass">
+
+    <!-- LARGE CELESTIAL COMPASS -->
+
+    <div class="celestial-compass" aria-hidden="true">
+
       <svg class="compass-svg" viewBox="0 0 800 800">
 
         <defs>
@@ -101,7 +125,11 @@
           </linearGradient>
 
           <filter id="goldGlow">
-            <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+            <feGaussianBlur
+              stdDeviation="3"
+              result="blur">
+            </feGaussianBlur>
+
             <feMerge>
               <feMergeNode in="blur"></feMergeNode>
               <feMergeNode in="SourceGraphic"></feMergeNode>
@@ -109,11 +137,40 @@
           </filter>
         </defs>
 
-        <circle class="outer-compass" cx="400" cy="400" r="360"></circle>
-        <circle class="gold-line" cx="400" cy="400" r="335"></circle>
-        <circle class="gold-line thin" cx="400" cy="400" r="300"></circle>
-        <circle class="gold-line" cx="400" cy="400" r="255"></circle>
-        <circle class="face" cx="400" cy="400" r="220"></circle>
+        <circle
+          class="outer-compass"
+          cx="400"
+          cy="400"
+          r="360">
+        </circle>
+
+        <circle
+          class="gold-line"
+          cx="400"
+          cy="400"
+          r="335">
+        </circle>
+
+        <circle
+          class="gold-line thin"
+          cx="400"
+          cy="400"
+          r="300">
+        </circle>
+
+        <circle
+          class="gold-line"
+          cx="400"
+          cy="400"
+          r="255">
+        </circle>
+
+        <circle
+          class="face"
+          cx="400"
+          cy="400"
+          r="220">
+        </circle>
 
         <g class="outer-marks">
           <path d="M400 45 L418 100 L400 88 L382 100 Z"></path>
@@ -123,12 +180,47 @@
         </g>
 
         <g class="ring-one">
-          <circle class="gold-line" cx="400" cy="400" r="280"></circle>
-          <circle class="gold-line thin" cx="400" cy="400" r="265"></circle>
-          <circle class="small-star" cx="400" cy="125" r="5"></circle>
-          <circle class="small-star" cx="675" cy="400" r="5"></circle>
-          <circle class="small-star" cx="400" cy="675" r="5"></circle>
-          <circle class="small-star" cx="125" cy="400" r="5"></circle>
+          <circle
+            class="gold-line"
+            cx="400"
+            cy="400"
+            r="280">
+          </circle>
+
+          <circle
+            class="gold-line thin"
+            cx="400"
+            cy="400"
+            r="265">
+          </circle>
+
+          <circle
+            class="small-star"
+            cx="400"
+            cy="125"
+            r="5">
+          </circle>
+
+          <circle
+            class="small-star"
+            cx="675"
+            cy="400"
+            r="5">
+          </circle>
+
+          <circle
+            class="small-star"
+            cx="400"
+            cy="675"
+            r="5">
+          </circle>
+
+          <circle
+            class="small-star"
+            cx="125"
+            cy="400"
+            r="5">
+          </circle>
         </g>
 
         <g class="ring-two">
@@ -152,6 +244,7 @@
         </polygon>
 
         <g class="needle">
+
           <polygon
             class="needle-north"
             points="400,215 425,400 400,375 375,400">
@@ -162,108 +255,195 @@
             points="400,585 425,400 400,425 375,400">
           </polygon>
 
-          <circle class="needle-centre" cx="400" cy="400" r="23"></circle>
-          <circle class="needle-light" cx="400" cy="400" r="7"></circle>
+          <circle
+            class="needle-centre"
+            cx="400"
+            cy="400"
+            r="23">
+          </circle>
+
+          <circle
+            class="needle-light"
+            cx="400"
+            cy="400"
+            r="7">
+          </circle>
+
         </g>
 
       </svg>
     </div>
 
-    <p class="instruction">Click the compass to begin</p>
+    <p class="instruction">
+      Click the compass to begin
+    </p>
+
   </main>
+
+
+  <!-- LIGHT TRANSITION -->
 
   <div id="light"></div>
 
-  <!-- Portfolio -->
-  <section id="portfolio">
 
-    <nav class="navbar">
-      <a href="#home" class="logo">ML</a>
+  <!-- PIXEL-ART VIRTUAL WORLD -->
 
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+<section id="portfolio">
 
-    <div class="portfolio-content">
+  <!-- Animated water layer -->
+  <canvas id="environmentFX"></canvas>
 
-      <section id="home" class="hero-section">
-        <p class="eyebrow">A personal archive</p>
 
-        <h1>
-          Michelle<br>
-          Lin
-        </h1>
+  <!-- Invisible scroll hotspot -->
+  <details class="scene-hotspot scroll-hotspot">
+    <summary aria-label="Open about scroll"></summary>
 
-        <p>
-          Creative developer, curious thinker, and builder of thoughtful
-          digital experiences.
-        </p>
+    <div class="popup-backdrop">
+      <article class="popup-book">
 
-        <a href="#projects" class="button">
-          Explore my work
-        </a>
-      </section>
+        <button class="close-popup" type="button">
+          ×
+        </button>
 
-      <section id="about" class="content-card">
-        <span>01 / About</span>
+        <small>THE FIRST PAGE</small>
 
-        <h2>
-          Ideas gathered<br>
-          from many places.
-        </h2>
+        <h2>About Michelle</h2>
+
+        <div class="popup-line"></div>
 
         <p>
-          I enjoy combining technology, design, and storytelling to create
-          meaningful digital experiences.
+          Welcome to my little digital study. I create thoughtful websites,
+          interfaces, and visual experiences where technology feels personal.
         </p>
-      </section>
 
-      <section id="projects" class="content-card">
-        <span>02 / Projects</span>
+        <p>
+          Every project begins with curiosity and becomes a place to explore.
+        </p>
 
-        <h2>Selected work</h2>
-
-        <div class="project-grid">
-          <article>
-            <small>Web development</small>
-            <h3>Project One</h3>
-            <p>A web experience built with intention.</p>
-          </article>
-
-          <article>
-            <small>Design and technology</small>
-            <h3>Project Two</h3>
-            <p>A visual and interactive experiment.</p>
-          </article>
-
-          <article>
-            <small>Creative coding</small>
-            <h3>Project Three</h3>
-            <p>A project exploring ideas through code.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" class="content-card">
-        <span>03 / Contact</span>
-
-        <h2>
-          Let’s create<br>
-          something meaningful.
-        </h2>
-
-        <a class="button" href="mailto:your-email@example.com">
-          Send me an email
-        </a>
-      </section>
-
+      </article>
     </div>
-  </section>
+  </details>
+
+
+  <!-- Invisible bookshelf hotspot -->
+  <details class="scene-hotspot books-hotspot">
+    <summary aria-label="Open projects"></summary>
+
+    <div class="popup-backdrop">
+      <article class="popup-book">
+
+        <button class="close-popup" type="button">
+          ×
+        </button>
+
+        <small>THE LIBRARY</small>
+
+        <h2>Selected Projects</h2>
+
+        <div class="popup-line"></div>
+
+        <div class="project">
+          <b>01</b>
+
+          <div>
+            <h3>Portfolio Journey</h3>
+            <p>
+              An interactive portfolio inspired by navigation and discovery.
+            </p>
+          </div>
+        </div>
+
+        <div class="project">
+          <b>02</b>
+
+          <div>
+            <h3>Digital Garden</h3>
+            <p>
+              A calm interface for collecting ideas and inspiration.
+            </p>
+          </div>
+        </div>
+
+        <div class="project">
+          <b>03</b>
+
+          <div>
+            <h3>Coming Soon</h3>
+            <p>
+              Something new is currently being written.
+            </p>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </details>
+
+
+  <!-- Invisible window hotspot -->
+  <details class="scene-hotspot window-hotspot">
+    <summary aria-label="Open window message"></summary>
+
+    <div class="popup-backdrop">
+      <article class="popup-book">
+
+        <button class="close-popup" type="button">
+          ×
+        </button>
+
+        <small>BEYOND THE WINDOW</small>
+
+        <h2>Find Your Direction</h2>
+
+        <div class="popup-line"></div>
+
+        <p>
+          I enjoy designing experiences that feel like places rather than
+          ordinary pages.
+        </p>
+
+        <p>
+          Take your time. There is always another detail waiting to be found.
+        </p>
+
+      </article>
+    </div>
+  </details>
+
+
+  <!-- Invisible lantern hotspot -->
+  <details class="scene-hotspot lantern-hotspot">
+    <summary aria-label="Open contact"></summary>
+
+    <div class="popup-backdrop">
+      <article class="popup-book">
+
+        <button class="close-popup" type="button">
+          ×
+        </button>
+
+        <small>A SMALL LIGHT</small>
+
+        <h2>Contact Me</h2>
+
+        <div class="popup-line"></div>
+
+        <p>
+          Have an idea, collaboration, or story to share?
+        </p>
+
+        <a href="mailto:your-email@example.com">
+          your-email@example.com
+        </a>
+
+      </article>
+    </div>
+  </details>
+
+</section>
+
 
   <script src="script.js"></script>
+
 </body>
 </html>
