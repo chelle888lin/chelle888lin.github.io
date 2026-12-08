@@ -215,6 +215,13 @@ body {
     transform: translateX(-50%) perspective(700px) rotateY(135deg)
 }
 
+#compass.lid-opening ~ .instruction {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
 .lid-ring {
     position: absolute;
     inset: 14px;
