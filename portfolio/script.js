@@ -28,455 +28,455 @@ const willowStrands = [];
 /* STARFIELD */
 
 function createStars() {
-  width = window.innerWidth;
-  height = window.innerHeight;
-  ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    ratio = Math.min(window.devicePixelRatio || 1, 2);
 
-  starfield.width = width * ratio;
-  starfield.height = height * ratio;
-  starfield.style.width = `${width}px`;
-  starfield.style.height = `${height}px`;
+    starfield.width = width * ratio;
+    starfield.height = height * ratio;
+    starfield.style.width = `${width}px`;
+    starfield.style.height = `${height}px`;
 
-  starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    starContext.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const amount = Math.floor((width * height) / 1050);
+    const amount = Math.floor((width * height) / 1050);
 
-  stars = Array.from({ length: amount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    radius: Math.random() * 0.5 + 0.15,
-    opacity: Math.random() * 0.55 + 0.25,
-    speed: Math.random() * 0.012 + 0.002,
-    twinkle: Math.random() * 0.0012 + 0.0003,
-    offset: Math.random() * Math.PI * 2,
-    bright: Math.random() < 0.012,
-    warm: Math.random() < 0.12
-  }));
+    stars = Array.from({ length: amount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 0.5 + 0.15,
+        opacity: Math.random() * 0.55 + 0.25,
+        speed: Math.random() * 0.012 + 0.002,
+        twinkle: Math.random() * 0.0012 + 0.0003,
+        offset: Math.random() * Math.PI * 2,
+        bright: Math.random() < 0.012,
+        warm: Math.random() < 0.12
+    }));
 }
 
 function drawBrightStar(star, colour) {
-  const length = 4;
+    const length = 4;
 
-  starContext.save();
-  starContext.translate(star.x, star.y);
-  starContext.strokeStyle = colour;
-  starContext.lineWidth = 0.45;
-  starContext.shadowBlur = 3;
-  starContext.shadowColor = colour;
+    starContext.save();
+    starContext.translate(star.x, star.y);
+    starContext.strokeStyle = colour;
+    starContext.lineWidth = 0.45;
+    starContext.shadowBlur = 3;
+    starContext.shadowColor = colour;
 
-  starContext.beginPath();
-  starContext.moveTo(0, -length);
-  starContext.lineTo(0, length);
-  starContext.moveTo(-length, 0);
-  starContext.lineTo(length, 0);
-  starContext.stroke();
+    starContext.beginPath();
+    starContext.moveTo(0, -length);
+    starContext.lineTo(0, length);
+    starContext.moveTo(-length, 0);
+    starContext.lineTo(length, 0);
+    starContext.stroke();
 
-  starContext.restore();
+    starContext.restore();
 }
 
 function drawStars(time) {
-  starContext.clearRect(0, 0, width, height);
+    starContext.clearRect(0, 0, width, height);
 
-  stars.forEach((star) => {
-    const pulse =
-      Math.sin(time * star.twinkle + star.offset) * 0.16;
+    stars.forEach((star) => {
+        const pulse =
+            Math.sin(time * star.twinkle + star.offset) * 0.16;
 
-    const opacity = Math.max(
-      0.12,
-      Math.min(1, star.opacity + pulse)
-    );
+        const opacity = Math.max(
+            0.12,
+            Math.min(1, star.opacity + pulse)
+        );
 
-    const colour = star.warm
-      ? `rgba(255, 222, 159, ${opacity})`
-      : `rgba(235, 244, 255, ${opacity})`;
+        const colour = star.warm
+            ? `rgba(255, 222, 159, ${opacity})`
+            : `rgba(235, 244, 255, ${opacity})`;
 
-    starContext.beginPath();
-    starContext.fillStyle = colour;
+        starContext.beginPath();
+        starContext.fillStyle = colour;
 
-    starContext.arc(
-      star.x,
-      star.y,
-      star.radius,
-      0,
-      Math.PI * 2
-    );
+        starContext.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
 
-    starContext.fill();
+        starContext.fill();
 
-    if (star.bright) {
-      drawBrightStar(star, colour);
-    }
+        if (star.bright) {
+            drawBrightStar(star, colour);
+        }
 
-    star.x -= star.speed;
+        star.x -= star.speed;
 
-    if (star.x < -5) {
-      star.x = width + 5;
-      star.y = Math.random() * height;
-    }
-  });
+        if (star.x < -5) {
+            star.x = width + 5;
+            star.y = Math.random() * height;
+        }
+    });
 
-  starAnimationFrame = requestAnimationFrame(drawStars);
+    starAnimationFrame = requestAnimationFrame(drawStars);
 }
 
 
 /* ENVIRONMENT CANVAS */
 
 function setupEnvironmentCanvas() {
-  environmentWidth = window.innerWidth;
-  environmentHeight = window.innerHeight;
-  environmentRatio = Math.min(window.devicePixelRatio || 1, 2);
+    environmentWidth = window.innerWidth;
+    environmentHeight = window.innerHeight;
+    environmentRatio = Math.min(window.devicePixelRatio || 1, 2);
 
-  environmentCanvas.width =
-    environmentWidth * environmentRatio;
+    environmentCanvas.width =
+        environmentWidth * environmentRatio;
 
-  environmentCanvas.height =
-    environmentHeight * environmentRatio;
+    environmentCanvas.height =
+        environmentHeight * environmentRatio;
 
-  environmentCanvas.style.width =
-    `${environmentWidth}px`;
+    environmentCanvas.style.width =
+        `${environmentWidth}px`;
 
-  environmentCanvas.style.height =
-    `${environmentHeight}px`;
+    environmentCanvas.style.height =
+        `${environmentHeight}px`;
 
-  environmentContext.setTransform(
-    environmentRatio,
-    0,
-    0,
-    environmentRatio,
-    0,
-    0
-  );
+    environmentContext.setTransform(
+        environmentRatio,
+        0,
+        0,
+        environmentRatio,
+        0,
+        0
+    );
 
-  createWaterMarks();
-  createWillowStrands();
+    createWaterMarks();
+    createWillowStrands();
 }
 
 
 /* WATER */
 
 function createWaterMarks() {
-  waterMarks.length = 0;
+    waterMarks.length = 0;
 
-  for (let i = 0; i < 95; i++) {
-    waterMarks.push({
-      x: 56 + Math.random() * 35,
-      y: 50 + Math.random() * 12,
-      width: 8 + Math.random() * 26,
-      speed: 0.012 + Math.random() * 0.025,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.16 + Math.random() * 0.22,
+    for (let i = 0; i < 95; i++) {
+        waterMarks.push({
+            x: 56 + Math.random() * 35,
+            y: 50 + Math.random() * 12,
+            width: 8 + Math.random() * 26,
+            speed: 0.012 + Math.random() * 0.025,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.16 + Math.random() * 0.22,
 
-      colour: Math.random() > 0.5
-        ? "235, 247, 216"
-        : "161, 211, 194"
-    });
-  }
+            colour: Math.random() > 0.5
+                ? "235, 247, 216"
+                : "161, 211, 194"
+        });
+    }
 }
 
 function drawPixelWater(time) {
-  environmentContext.save();
+    environmentContext.save();
 
-  /*
-    Animated water remains inside the selected lake region.
-  */
-  environmentContext.beginPath();
+    /*
+      Animated water remains inside the selected lake region.
+    */
+    environmentContext.beginPath();
 
-  environmentContext.moveTo(
-    environmentWidth * 0.56,
-    environmentHeight * 0.54
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.76,
-    environmentHeight * 0.49
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.91,
-    environmentHeight * 0.61
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.91,
-    environmentHeight * 0.65
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.78,
-    environmentHeight * 0.64
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.66,
-    environmentHeight * 0.61
-  );
-
-  environmentContext.lineTo(
-    environmentWidth * 0.56,
-    environmentHeight * 0.58
-  );
-
-  environmentContext.closePath();
-  environmentContext.clip();
-
-  waterMarks.forEach((mark) => {
-    const waveMovement =
-      Math.sin(time * mark.speed + mark.phase) * 7;
-
-    mark.x += mark.speed * 0.18;
-
-    if (mark.x > 91) {
-      mark.x = 56;
-    }
-
-    const x =
-      (mark.x / 100) * environmentWidth +
-      waveMovement;
-
-    const y =
-      (mark.y / 100) * environmentHeight;
-
-    environmentContext.fillStyle =
-      `rgba(${mark.colour}, ${mark.alpha})`;
-
-    environmentContext.fillRect(
-      Math.round(x),
-      Math.round(y),
-      Math.round(mark.width),
-      3
+    environmentContext.moveTo(
+        environmentWidth * 0.56,
+        environmentHeight * 0.54
     );
 
-    environmentContext.fillRect(
-      Math.round(x + mark.width * 0.35),
-      Math.round(y + 6),
-      Math.round(mark.width * 0.5),
-      2
+    environmentContext.lineTo(
+        environmentWidth * 0.76,
+        environmentHeight * 0.49
     );
-  });
 
-  environmentContext.restore();
+    environmentContext.lineTo(
+        environmentWidth * 0.91,
+        environmentHeight * 0.61
+    );
+
+    environmentContext.lineTo(
+        environmentWidth * 0.91,
+        environmentHeight * 0.65
+    );
+
+    environmentContext.lineTo(
+        environmentWidth * 0.78,
+        environmentHeight * 0.64
+    );
+
+    environmentContext.lineTo(
+        environmentWidth * 0.66,
+        environmentHeight * 0.61
+    );
+
+    environmentContext.lineTo(
+        environmentWidth * 0.56,
+        environmentHeight * 0.58
+    );
+
+    environmentContext.closePath();
+    environmentContext.clip();
+
+    waterMarks.forEach((mark) => {
+        const waveMovement =
+            Math.sin(time * mark.speed + mark.phase) * 7;
+
+        mark.x += mark.speed * 0.18;
+
+        if (mark.x > 91) {
+            mark.x = 56;
+        }
+
+        const x =
+            (mark.x / 100) * environmentWidth +
+            waveMovement;
+
+        const y =
+            (mark.y / 100) * environmentHeight;
+
+        environmentContext.fillStyle =
+            `rgba(${mark.colour}, ${mark.alpha})`;
+
+        environmentContext.fillRect(
+            Math.round(x),
+            Math.round(y),
+            Math.round(mark.width),
+            3
+        );
+
+        environmentContext.fillRect(
+            Math.round(x + mark.width * 0.35),
+            Math.round(y + 6),
+            Math.round(mark.width * 0.5),
+            2
+        );
+    });
+
+    environmentContext.restore();
 }
 
 
 /* WILLOW STRANDS */
 
 function createWillowStrands() {
-  willowStrands.length = 0;
+    willowStrands.length = 0;
 
-  for (let i = 0; i < 65; i++) {
-    willowStrands.push({
-      // Red-highlighted area
-      x: 50 + Math.random() * 20,
+    for (let i = 0; i < 65; i++) {
+        willowStrands.push({
+            // Red-highlighted area
+            x: 50 + Math.random() * 20,
 
-      // Start near the top wooden panel
-      y: 3 + Math.random() * 8,
+            // Start near the top wooden panel
+            y: 3 + Math.random() * 8,
 
-      // Large hanging strands
-      length: 18 + Math.random() * 30,
+            // Large hanging strands
+            length: 18 + Math.random() * 30,
 
-      sway: 2 + Math.random() * 4,
-      speed: 0.0007 + Math.random() * 0.0012,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.16 + Math.random() * 0.18
-    });
-  }
+            sway: 2 + Math.random() * 4,
+            speed: 0.0007 + Math.random() * 0.0012,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.16 + Math.random() * 0.18
+        });
+    }
 }
 
 function drawWillowStrands(time) {
-  environmentContext.save();
+    environmentContext.save();
 
-  /*
-    Keep the willow inside the selected window section.
-  */
-  environmentContext.beginPath();
-
-  environmentContext.rect(
-    environmentWidth * 0.49,
-    environmentHeight * 0.04,
-    environmentWidth * 0.25,
-    environmentHeight * 0.62
-  );
-
-  environmentContext.clip();
-
-  willowStrands.forEach((strand) => {
-    const breeze =
-      Math.sin(time * strand.speed + strand.phase) *
-      strand.sway;
-
-    const secondaryBreeze =
-      Math.sin(time * 0.0013 + strand.phase) * 5;
-
-    const startX =
-      (strand.x / 100) * environmentWidth;
-
-    const startY =
-      (strand.y / 100) * environmentHeight;
-
-    const endX =
-      startX +
-      breeze * 14 +
-      secondaryBreeze;
-
-    const endY =
-      startY +
-      (strand.length / 100) * environmentHeight;
-
-    const middleX =
-      startX +
-      breeze * 8 +
-      Math.sin(time * 0.001 + strand.phase) * 4;
-
-    const middleY =
-      startY +
-      (endY - startY) * 0.48;
-
-    // Curved willow stem
+    /*
+      Keep the willow inside the selected window section.
+    */
     environmentContext.beginPath();
 
-    environmentContext.moveTo(
-      Math.round(startX),
-      Math.round(startY)
+    environmentContext.rect(
+        environmentWidth * 0.49,
+        environmentHeight * 0.04,
+        environmentWidth * 0.25,
+        environmentHeight * 0.62
     );
 
-    environmentContext.quadraticCurveTo(
-      Math.round(middleX),
-      Math.round(middleY),
-      Math.round(endX),
-      Math.round(endY)
-    );
+    environmentContext.clip();
 
-    environmentContext.strokeStyle =
-      `rgba(126, 157, 69, ${strand.alpha})`;
+    willowStrands.forEach((strand) => {
+        const breeze =
+            Math.sin(time * strand.speed + strand.phase) *
+            strand.sway;
 
-    environmentContext.lineWidth = 2.5;
-    environmentContext.stroke();
+        const secondaryBreeze =
+            Math.sin(time * 0.0013 + strand.phase) * 5;
 
-    // Willow leaves
-    for (let i = 1; i < 9; i++) {
-      const progress = i / 9;
+        const startX =
+            (strand.x / 100) * environmentWidth;
 
-      const leafX =
-        startX +
-        (endX - startX) * progress +
-        Math.sin(time * 0.001 + strand.phase + i) * 4;
+        const startY =
+            (strand.y / 100) * environmentHeight;
 
-      const leafY =
-        startY +
-        (endY - startY) * progress;
+        const endX =
+            startX +
+            breeze * 14 +
+            secondaryBreeze;
 
-      const leafAngle =
-        Math.sin(time * 0.001 + strand.phase + i) * 0.4;
+        const endY =
+            startY +
+            (strand.length / 100) * environmentHeight;
 
-      environmentContext.save();
+        const middleX =
+            startX +
+            breeze * 8 +
+            Math.sin(time * 0.001 + strand.phase) * 4;
 
-      environmentContext.translate(
-        Math.round(leafX),
-        Math.round(leafY)
-      );
+        const middleY =
+            startY +
+            (endY - startY) * 0.48;
 
-      environmentContext.rotate(leafAngle);
+        // Curved willow stem
+        environmentContext.beginPath();
 
-      environmentContext.fillStyle =
-        i % 2 === 0
-          ? `rgba(177, 202, 100, ${strand.alpha * 1.5})`
-          : `rgba(125, 166, 70, ${strand.alpha * 1.35})`;
+        environmentContext.moveTo(
+            Math.round(startX),
+            Math.round(startY)
+        );
 
-      environmentContext.fillRect(-6, -1, 6, 3);
-      environmentContext.fillRect(1, 1, 6, 3);
+        environmentContext.quadraticCurveTo(
+            Math.round(middleX),
+            Math.round(middleY),
+            Math.round(endX),
+            Math.round(endY)
+        );
 
-      environmentContext.restore();
-    }
-  });
+        environmentContext.strokeStyle =
+            `rgba(126, 157, 69, ${strand.alpha})`;
 
-  environmentContext.restore();
+        environmentContext.lineWidth = 2.5;
+        environmentContext.stroke();
+
+        // Willow leaves
+        for (let i = 1; i < 9; i++) {
+            const progress = i / 9;
+
+            const leafX =
+                startX +
+                (endX - startX) * progress +
+                Math.sin(time * 0.001 + strand.phase + i) * 4;
+
+            const leafY =
+                startY +
+                (endY - startY) * progress;
+
+            const leafAngle =
+                Math.sin(time * 0.001 + strand.phase + i) * 0.4;
+
+            environmentContext.save();
+
+            environmentContext.translate(
+                Math.round(leafX),
+                Math.round(leafY)
+            );
+
+            environmentContext.rotate(leafAngle);
+
+            environmentContext.fillStyle =
+                i % 2 === 0
+                    ? `rgba(177, 202, 100, ${strand.alpha * 1.5})`
+                    : `rgba(125, 166, 70, ${strand.alpha * 1.35})`;
+
+            environmentContext.fillRect(-6, -1, 6, 3);
+            environmentContext.fillRect(1, 1, 6, 3);
+
+            environmentContext.restore();
+        }
+    });
+
+    environmentContext.restore();
 }
 
 
 /* ENVIRONMENT ANIMATION */
 
 function animateEnvironment(time) {
-  environmentContext.clearRect(
-    0,
-    0,
-    environmentWidth,
-    environmentHeight
-  );
+    environmentContext.clearRect(
+        0,
+        0,
+        environmentWidth,
+        environmentHeight
+    );
 
-  drawPixelWater(time);
-  drawWillowStrands(time);
+    drawPixelWater(time);
+    drawWillowStrands(time);
 
-  requestAnimationFrame(animateEnvironment);
+    requestAnimationFrame(animateEnvironment);
 }
 
 
 /* COMPASS SEQUENCE */
 
 compass.addEventListener("click", () => {
-  if (started) return;
+    if (started) return;
 
-  started = true;
-  compass.disabled = true;
+    started = true;
+    compass.disabled = true;
 
-  compass.classList.add("lid-opening");
+    compass.classList.add("lid-opening");
 
-  setTimeout(() => {
-    intro.classList.add("compass-opened");
-    light.classList.add("expand");
-  }, 1500);
+    setTimeout(() => {
+        intro.classList.add("compass-opened");
+        light.classList.add("expand");
+    }, 1500);
 
-  setTimeout(() => {
-    intro.classList.add("hide");
-    light.classList.add("finished");
-    portfolio.classList.add("visible");
+    setTimeout(() => {
+        intro.classList.add("hide");
+        light.classList.add("finished");
+        portfolio.classList.add("visible");
 
-    document.body.style.overflow = "auto";
-  }, 5100);
+        document.body.style.overflow = "auto";
+    }, 5100);
 });
 
 
 /* POPUPS */
 
 document.querySelectorAll(".close-popup").forEach((button) => {
-  button.addEventListener("click", () => {
-    const popup = button.closest("details");
+    button.addEventListener("click", () => {
+        const popup = button.closest("details");
 
-    if (popup) {
-      popup.removeAttribute("open");
-    }
-  });
+        if (popup) {
+            popup.removeAttribute("open");
+        }
+    });
 });
 
 document.querySelectorAll(".popup-backdrop").forEach((backdrop) => {
-  backdrop.addEventListener("click", (event) => {
-    if (event.target === backdrop) {
-      const popup = backdrop.closest("details");
+    backdrop.addEventListener("click", (event) => {
+        if (event.target === backdrop) {
+            const popup = backdrop.closest("details");
 
-      if (popup) {
-        popup.removeAttribute("open");
-      }
-    }
-  });
+            if (popup) {
+                popup.removeAttribute("open");
+            }
+        }
+    });
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
+    if (event.key !== "Escape") return;
 
-  document.querySelectorAll("details[open]").forEach((popup) => {
-    popup.removeAttribute("open");
-  });
+    document.querySelectorAll("details[open]").forEach((popup) => {
+        popup.removeAttribute("open");
+    });
 });
 
 
 /* RESIZE */
 
 window.addEventListener("resize", () => {
-  cancelAnimationFrame(starAnimationFrame);
+    cancelAnimationFrame(starAnimationFrame);
 
-  createStars();
-  setupEnvironmentCanvas();
+    createStars();
+    setupEnvironmentCanvas();
 
-  starAnimationFrame = requestAnimationFrame(drawStars);
+    starAnimationFrame = requestAnimationFrame(drawStars);
 });
 
 

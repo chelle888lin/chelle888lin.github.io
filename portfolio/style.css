@@ -63,17 +63,47 @@ body {
     z-index: 2;
     width: 100%;
     height: 100%;
-    opacity: .4
+    opacity: 0.42;
+    pointer-events: none;
 }
 
 .constellations line {
-    stroke: #9cc7ed;
-    stroke-width: 1
+    fill: none;
+    stroke: rgba(171, 204, 230, 0.58);
+    stroke-width: 1.1;
+    stroke-dasharray: 1 3;
 }
 
 .constellations circle {
-    fill: #e5f3ff;
-    filter: drop-shadow(0 0 7px #8bc9ff)
+    fill: #e8f4ff;
+    filter:
+        drop-shadow(0 0 3px #b9dcff) drop-shadow(0 0 8px rgba(151, 207, 255, 0.8));
+}
+
+.leo-constellation circle:first-of-type,
+.pegasus-constellation circle:first-of-type {
+    fill: #ffe4a1;
+    filter:
+        drop-shadow(0 0 5px #ffe4a1) drop-shadow(0 0 13px #ffc75e);
+}
+
+.leo-constellation,
+.pegasus-constellation {
+    animation: constellationBreath 7s ease-in-out infinite alternate;
+}
+
+.pegasus-constellation {
+    animation-delay: -3s;
+}
+
+@keyframes constellationBreath {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 #compass {
@@ -215,11 +245,11 @@ body {
     transform: translateX(-50%) perspective(700px) rotateY(135deg)
 }
 
-#compass.lid-opening ~ .instruction {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity .25s ease, visibility .25s ease;
+#compass.lid-opening~.instruction {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
 }
 
 .lid-ring {
@@ -774,4 +804,81 @@ body {
         right: 5%;
         width: 45%
     }
+}
+
+/* Diamond-like constellation stars */
+
+.constellations circle {
+  fill: #fffdf2;
+  stroke: #ffffff;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 3px #ffffff)
+    drop-shadow(0 0 8px #bde4ff)
+    drop-shadow(0 0 15px rgba(180, 225, 255, .9));
+
+  animation: diamondTwinkle 3.8s ease-in-out infinite;
+}
+
+/* Larger diamond stars */
+.constellations circle:nth-of-type(4n + 1) {
+  animation-delay: -1.2s;
+}
+
+.constellations circle:nth-of-type(4n + 2) {
+  animation-delay: -2.8s;
+}
+
+.constellations circle:nth-of-type(4n + 3) {
+  animation-delay: -0.6s;
+}
+
+.constellations circle:nth-of-type(5n) {
+  r: 6;
+  animation-duration: 4.8s;
+}
+
+@keyframes diamondTwinkle {
+  0%,
+  100% {
+    opacity: .45;
+    transform: scale(.75);
+    filter:
+      drop-shadow(0 0 2px #ffffff)
+      drop-shadow(0 0 5px #a9d8ff);
+  }
+
+  45% {
+    opacity: .7;
+    transform: scale(1);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.65);
+    filter:
+      drop-shadow(0 0 4px #ffffff)
+      drop-shadow(0 0 10px #ffffff)
+      drop-shadow(0 0 22px #8bd1ff);
+  }
+
+  65% {
+    opacity: .85;
+    transform: scale(1.15);
+  }
+}
+
+.diamond-star {
+  fill: #fffdf2;
+  stroke: #ffffff;
+  stroke-width: 1;
+  filter:
+    drop-shadow(0 0 4px #ffffff)
+    drop-shadow(0 0 12px #bde4ff);
+
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diamondTwinkle 3.5s ease-in-out infinite;
 }
