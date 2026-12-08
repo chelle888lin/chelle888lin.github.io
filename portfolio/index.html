@@ -279,158 +279,45 @@
 
     <section id="portfolio">
 
-        <!-- Animated water layer -->
+        <!-- Animated water and willow effects -->
         <canvas id="environmentFX"></canvas>
 
+        <!-- Michelle Pixel Character -->
+        <div class="michelle-character" aria-label="Michelle reading a book">
+            <!-- Complete character and book -->
+            <img class="michelle-reading" src="./images/michelle-reading.png" alt="Michelle reading a book">
 
-        <!-- Invisible scroll hotspot -->
-        <details class="scene-hotspot scroll-hotspot">
-            <summary aria-label="Open about scroll"></summary>
+            <!-- Animated hair overlay -->
+            <img class="michelle-hair" src="./images/michelle-hair.png" alt="" aria-hidden="true">
+        </div>
 
-            <div class="popup-backdrop">
-                <article class="popup-book">
+        <!-- Foreground writing table -->
+        <div class="table-layer">
+            <img src="./images/table.webp" alt="">
+        </div>
 
-                    <button class="close-popup" type="button">
-                        ×
-                    </button>
+        <!-- Wall scroll: introduction -->
+        <a class="world-link introduction-link" href="about.html">
+            <span class="npc-orb"></span>
+            <span class="world-label">About me</span>
+        </a>
 
-                    <small>THE FIRST PAGE</small>
+        <a class="world-link projects-link" href="projects.html">
+            <span class="npc-orb"></span>
+            <span class="world-label">Projects</span>
+        </a>
 
-                    <h2>About Michelle</h2>
-
-                    <div class="popup-line"></div>
-
-                    <p>
-                        Welcome to my little digital study. I create thoughtful websites,
-                        interfaces, and visual experiences where technology feels personal.
-                    </p>
-
-                    <p>
-                        Every project begins with curiosity and becomes a place to explore.
-                    </p>
-
-                </article>
-            </div>
-        </details>
-
-
-        <!-- Invisible bookshelf hotspot -->
-        <details class="scene-hotspot books-hotspot">
-            <summary aria-label="Open projects"></summary>
-
-            <div class="popup-backdrop">
-                <article class="popup-book">
-
-                    <button class="close-popup" type="button">
-                        ×
-                    </button>
-
-                    <small>THE LIBRARY</small>
-
-                    <h2>Selected Projects</h2>
-
-                    <div class="popup-line"></div>
-
-                    <div class="project">
-                        <b>01</b>
-
-                        <div>
-                            <h3>Portfolio Journey</h3>
-                            <p>
-                                An interactive portfolio inspired by navigation and discovery.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="project">
-                        <b>02</b>
-
-                        <div>
-                            <h3>Digital Garden</h3>
-                            <p>
-                                A calm interface for collecting ideas and inspiration.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="project">
-                        <b>03</b>
-
-                        <div>
-                            <h3>Coming Soon</h3>
-                            <p>
-                                Something new is currently being written.
-                            </p>
-                        </div>
-                    </div>
-
-                </article>
-            </div>
-        </details>
-
-
-        <!-- Invisible window hotspot -->
-        <details class="scene-hotspot window-hotspot">
-            <summary aria-label="Open window message"></summary>
-
-            <div class="popup-backdrop">
-                <article class="popup-book">
-
-                    <button class="close-popup" type="button">
-                        ×
-                    </button>
-
-                    <small>BEYOND THE WINDOW</small>
-
-                    <h2>Find Your Direction</h2>
-
-                    <div class="popup-line"></div>
-
-                    <p>
-                        I enjoy designing experiences that feel like places rather than
-                        ordinary pages.
-                    </p>
-
-                    <p>
-                        Take your time. There is always another detail waiting to be found.
-                    </p>
-
-                </article>
-            </div>
-        </details>
-
-
-        <!-- Invisible lantern hotspot -->
-        <details class="scene-hotspot lantern-hotspot">
-            <summary aria-label="Open contact"></summary>
-
-            <div class="popup-backdrop">
-                <article class="popup-book">
-
-                    <button class="close-popup" type="button">
-                        ×
-                    </button>
-
-                    <small>A SMALL LIGHT</small>
-
-                    <h2>Contact Me</h2>
-
-                    <div class="popup-line"></div>
-
-                    <p>
-                        Have an idea, collaboration, or story to share?
-                    </p>
-
-                    <a href="mailto:your-email@example.com">
-                        your-email@example.com
-                    </a>
-
-                </article>
-            </div>
-        </details>
+        <a class="world-link achievements-link" href="achievements.html">
+            <span class="npc-orb"></span>
+            <span class="world-label">Achievements</span>
+        </a>
 
     </section>
 
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="audio/ambient-music.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+    </audio>
 
     <script src="script.js"></script>
 

@@ -4,13 +4,17 @@ const light = document.querySelector("#light");
 const portfolio = document.querySelector("#portfolio");
 
 const starfield = document.querySelector("#starfield");
-const starContext = starfield.getContext("2d");
+const starContext = starfield?.getContext("2d");
 
 const environmentCanvas = document.querySelector("#environmentFX");
-const environmentContext = environmentCanvas.getContext("2d");
+const environmentContext = environmentCanvas?.getContext("2d");
+
+const backgroundMusic = document.querySelector("#backgroundMusic");
 
 let stars = [];
 let starAnimationFrame;
+let environmentAnimationFrame;
+
 let started = false;
 
 let width;
@@ -25,15 +29,29 @@ const waterMarks = [];
 const willowStrands = [];
 
 
-/* STARFIELD */
+/* =========================================================
+   BACKGROUND MUSIC
+   ========================================================= */
+
+if (backgroundMusic) {
+    backgroundMusic.volume = 0.28;
+}
+
+
+/* =========================================================
+   STARFIELD
+   ========================================================= */
 
 function createStars() {
+    if (!starfield || !starContext) return;
+
     width = window.innerWidth;
     height = window.innerHeight;
     ratio = Math.min(window.devicePixelRatio || 1, 2);
 
     starfield.width = width * ratio;
     starfield.height = height * ratio;
+
     starfield.style.width = `${width}px`;
     starfield.style.height = `${height}px`;
 
@@ -55,9 +73,12 @@ function createStars() {
 }
 
 function drawBrightStar(star, colour) {
+    if (!starContext) return;
+
     const length = 4;
 
     starContext.save();
+
     starContext.translate(star.x, star.y);
     starContext.strokeStyle = colour;
     starContext.lineWidth = 0.45;
@@ -75,6 +96,8 @@ function drawBrightStar(star, colour) {
 }
 
 function drawStars(time) {
+    if (!starContext) return;
+
     starContext.clearRect(0, 0, width, height);
 
     stars.forEach((star) => {
@@ -119,9 +142,13 @@ function drawStars(time) {
 }
 
 
-/* ENVIRONMENT CANVAS */
+/* =========================================================
+   ENVIRONMENT CANVAS
+   ========================================================= */
 
 function setupEnvironmentCanvas() {
+    if (!environmentCanvas || !environmentContext) return;
+
     environmentWidth = window.innerWidth;
     environmentHeight = window.innerHeight;
     environmentRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -152,7 +179,9 @@ function setupEnvironmentCanvas() {
 }
 
 
-/* WATER */
+/* =========================================================
+   WATER ANIMATION
+   ========================================================= */
 
 function createWaterMarks() {
     waterMarks.length = 0;
@@ -165,7 +194,6 @@ function createWaterMarks() {
             speed: 0.012 + Math.random() * 0.025,
             phase: Math.random() * Math.PI * 2,
             alpha: 0.16 + Math.random() * 0.22,
-
             colour: Math.random() > 0.5
                 ? "235, 247, 216"
                 : "161, 211, 194"
@@ -174,10 +202,13 @@ function createWaterMarks() {
 }
 
 function drawPixelWater(time) {
+    if (!environmentContext) return;
+
     environmentContext.save();
 
     /*
-      Animated water remains inside the selected lake region.
+      Water animation is clipped to the lake area
+      above the wooden fence.
     */
     environmentContext.beginPath();
 
@@ -258,22 +289,18 @@ function drawPixelWater(time) {
 }
 
 
-/* WILLOW STRANDS */
+/* =========================================================
+   WILLOW ANIMATION
+   ========================================================= */
 
 function createWillowStrands() {
     willowStrands.length = 0;
 
     for (let i = 0; i < 65; i++) {
         willowStrands.push({
-            // Red-highlighted area
             x: 50 + Math.random() * 20,
-
-            // Start near the top wooden panel
             y: 3 + Math.random() * 8,
-
-            // Large hanging strands
             length: 18 + Math.random() * 30,
-
             sway: 2 + Math.random() * 4,
             speed: 0.0007 + Math.random() * 0.0012,
             phase: Math.random() * Math.PI * 2,
@@ -283,10 +310,12 @@ function createWillowStrands() {
 }
 
 function drawWillowStrands(time) {
+    if (!environmentContext) return;
+
     environmentContext.save();
 
     /*
-      Keep the willow inside the selected window section.
+      Willow is restricted to the upper window area.
     */
     environmentContext.beginPath();
 
@@ -331,7 +360,7 @@ function drawWillowStrands(time) {
             startY +
             (endY - startY) * 0.48;
 
-        // Curved willow stem
+        // Willow stem
         environmentContext.beginPath();
 
         environmentContext.moveTo(
@@ -393,9 +422,13 @@ function drawWillowStrands(time) {
 }
 
 
-/* ENVIRONMENT ANIMATION */
+/* =========================================================
+   ENVIRONMENT ANIMATION LOOP
+   ========================================================= */
 
 function animateEnvironment(time) {
+    if (!environmentContext) return;
+
     environmentContext.clearRect(
         0,
         0,
@@ -406,84 +439,97 @@ function animateEnvironment(time) {
     drawPixelWater(time);
     drawWillowStrands(time);
 
-    requestAnimationFrame(animateEnvironment);
+    environmentAnimationFrame =
+        requestAnimationFrame(animateEnvironment);
 }
 
 
-/* COMPASS SEQUENCE */
+/* =========================================================
+   COMPASS SEQUENCE
+   ========================================================= */
 
-compass.addEventListener("click", () => {
-    if (started) return;
+if (compass) {
+    compass.addEventListener("click", () => {
+        if (started) return;
 
-    started = true;
-    compass.disabled = true;
+        started = true;
+        compass.disabled = true;
 
-    compass.classList.add("lid-opening");
-
-    setTimeout(() => {
-        intro.classList.add("compass-opened");
-        light.classList.add("expand");
-    }, 1500);
-
-    setTimeout(() => {
-        intro.classList.add("hide");
-        light.classList.add("finished");
-        portfolio.classList.add("visible");
-
-        document.body.style.overflow = "auto";
-    }, 5100);
-});
-
-
-/* POPUPS */
-
-document.querySelectorAll(".close-popup").forEach((button) => {
-    button.addEventListener("click", () => {
-        const popup = button.closest("details");
-
-        if (popup) {
-            popup.removeAttribute("open");
+        // Start music only after a user interaction
+        if (backgroundMusic) {
+            backgroundMusic.play().catch((error) => {
+                console.warn("Music could not play:", error);
+            });
         }
-    });
-});
 
-document.querySelectorAll(".popup-backdrop").forEach((backdrop) => {
-    backdrop.addEventListener("click", (event) => {
-        if (event.target === backdrop) {
-            const popup = backdrop.closest("details");
+        // Hide the instruction immediately
+        const instruction =
+            document.querySelector(".instruction");
 
-            if (popup) {
-                popup.removeAttribute("open");
+        if (instruction) {
+            instruction.style.opacity = "0";
+            instruction.style.visibility = "hidden";
+            instruction.style.pointerEvents = "none";
+        }
+
+        compass.classList.add("lid-opening");
+
+        setTimeout(() => {
+            if (intro) {
+                intro.classList.add("compass-opened");
             }
-        }
+
+            if (light) {
+                light.classList.add("expand");
+            }
+        }, 1500);
+
+        setTimeout(() => {
+            if (intro) {
+                intro.classList.add("hide");
+            }
+
+            if (light) {
+                light.classList.add("finished");
+            }
+
+            if (portfolio) {
+                portfolio.classList.add("visible");
+            }
+
+            document.body.style.overflow = "auto";
+        }, 5100);
     });
-});
+}
 
-document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-
-    document.querySelectorAll("details[open]").forEach((popup) => {
-        popup.removeAttribute("open");
-    });
-});
-
-
-/* RESIZE */
+/* =========================================================
+   RESIZE
+   ========================================================= */
 
 window.addEventListener("resize", () => {
     cancelAnimationFrame(starAnimationFrame);
+    cancelAnimationFrame(environmentAnimationFrame);
 
     createStars();
     setupEnvironmentCanvas();
 
-    starAnimationFrame = requestAnimationFrame(drawStars);
+    starAnimationFrame =
+        requestAnimationFrame(drawStars);
+
+    environmentAnimationFrame =
+        requestAnimationFrame(animateEnvironment);
 });
 
 
-/* START */
+/* =========================================================
+   START
+   ========================================================= */
 
 createStars();
 setupEnvironmentCanvas();
 
-starAnimationFrame = requestAnimationFrame(drawStars);
-requestAnimationFrame(animateEnvironment);
+starAnimationFrame =
+    requestAnimationFrame(drawStars);
+
+environmentAnimationFrame =
+    requestAnimationFrame(animateEnvironment);
