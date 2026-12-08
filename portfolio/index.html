@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michelle Lin | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main id="intro">
+
+    <canvas id="starfield"></canvas>
+
+    <svg class="constellations" viewBox="0 0 1200 800">
+      <g>
+        <line x1="110" y1="180" x2="210" y2="115"></line>
+        <line x1="210" y1="115" x2="295" y2="195"></line>
+        <line x1="295" y1="195" x2="380" y2="130"></line>
+
+        <circle cx="110" cy="180" r="4"></circle>
+        <circle cx="210" cy="115" r="5"></circle>
+        <circle cx="295" cy="195" r="4"></circle>
+        <circle cx="380" cy="130" r="4"></circle>
+      </g>
+
+      <g>
+        <line x1="850" y1="145" x2="930" y2="105"></line>
+        <line x1="930" y1="105" x2="1020" y2="175"></line>
+        <line x1="1020" y1="175" x2="1090" y2="125"></line>
+
+        <circle cx="850" cy="145" r="4"></circle>
+        <circle cx="930" cy="105" r="5"></circle>
+        <circle cx="1020" cy="175" r="4"></circle>
+        <circle cx="1090" cy="125" r="4"></circle>
+      </g>
+    </svg>
+
+    <!-- Closed pocket compass -->
+    <button id="compass" type="button" aria-label="Open compass">
+
+      <span class="chain"></span>
+
+      <span class="handle">
+        <span></span>
+      </span>
+
+      <span class="hinge"></span>
+
+      <!-- Cover -->
+      <span class="lid">
+        <span class="lid-ring"></span>
+        <span class="lid-name">Michelle<br>Lin</span>
+      </span>
+
+      <!-- Compass body -->
+      <span class="compass-case">
+        <span class="case-ring"></span>
+        <span class="latch"></span>
+
+        <!-- Mini compass is inside the body -->
+        <span class="mini-compass">
+          <svg viewBox="0 0 120 120">
+            <circle class="mini-outer" cx="60" cy="60" r="52"></circle>
+            <circle class="mini-inner" cx="60" cy="60" r="43"></circle>
+
+            <path
+              class="mini-needle mini-north"
+              d="M60 18 L68 60 L60 54 L52 60 Z">
+            </path>
+
+            <path
+              class="mini-needle mini-south"
+              d="M60 102 L68 60 L60 66 L52 60 Z">
+            </path>
+
+            <circle class="mini-centre" cx="60" cy="60" r="7"></circle>
+
+            <text x="60" y="31">N</text>
+            <text x="94" y="64">E</text>
+            <text x="60" y="98">S</text>
+            <text x="26" y="64">W</text>
+          </svg>
+        </span>
+      </span>
+
+    </button>
+
+    <!-- Large celestial compass -->
+    <div class="celestial-compass">
+      <svg class="compass-svg" viewBox="0 0 800 800">
+
+        <defs>
+          <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0a1"></stop>
+            <stop offset="25%" stop-color="#b96c1c"></stop>
+            <stop offset="50%" stop-color="#ffe18a"></stop>
+            <stop offset="75%" stop-color="#8c4510"></stop>
+            <stop offset="100%" stop-color="#ffd36a"></stop>
+          </linearGradient>
+
+          <filter id="goldGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+            <feMerge>
+              <feMergeNode in="blur"></feMergeNode>
+              <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <circle class="outer-compass" cx="400" cy="400" r="360"></circle>
+        <circle class="gold-line" cx="400" cy="400" r="335"></circle>
+        <circle class="gold-line thin" cx="400" cy="400" r="300"></circle>
+        <circle class="gold-line" cx="400" cy="400" r="255"></circle>
+        <circle class="face" cx="400" cy="400" r="220"></circle>
+
+        <g class="outer-marks">
+          <path d="M400 45 L418 100 L400 88 L382 100 Z"></path>
+          <path d="M755 400 L700 418 L712 400 L700 382 Z"></path>
+          <path d="M400 755 L382 700 L400 712 L418 700 Z"></path>
+          <path d="M45 400 L100 382 L88 400 L100 418 Z"></path>
+        </g>
+
+        <g class="ring-one">
+          <circle class="gold-line" cx="400" cy="400" r="280"></circle>
+          <circle class="gold-line thin" cx="400" cy="400" r="265"></circle>
+          <circle class="small-star" cx="400" cy="125" r="5"></circle>
+          <circle class="small-star" cx="675" cy="400" r="5"></circle>
+          <circle class="small-star" cx="400" cy="675" r="5"></circle>
+          <circle class="small-star" cx="125" cy="400" r="5"></circle>
+        </g>
+
+        <g class="ring-two">
+          <text x="400" y="205">XII</text>
+          <text x="590" y="270">III</text>
+          <text x="640" y="415">VI</text>
+          <text x="560" y="600">IX</text>
+          <text x="240" y="600">X</text>
+          <text x="160" y="415">I</text>
+          <text x="220" y="270">XI</text>
+        </g>
+
+        <text class="direction north" x="400" y="245">N</text>
+        <text class="direction east" x="555" y="412">E</text>
+        <text class="direction south" x="400" y="570">S</text>
+        <text class="direction west" x="245" y="412">W</text>
+
+        <polygon
+          class="compass-star"
+          points="400,200 430,370 600,400 430,430 400,600 370,430 200,400 370,370">
+        </polygon>
+
+        <g class="needle">
+          <polygon
+            class="needle-north"
+            points="400,215 425,400 400,375 375,400">
+          </polygon>
+
+          <polygon
+            class="needle-south"
+            points="400,585 425,400 400,425 375,400">
+          </polygon>
+
+          <circle class="needle-centre" cx="400" cy="400" r="23"></circle>
+          <circle class="needle-light" cx="400" cy="400" r="7"></circle>
+        </g>
+
+      </svg>
+    </div>
+
+    <p class="instruction">Click the compass to begin</p>
+  </main>
+
+  <div id="light"></div>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+
+    <nav class="navbar">
+      <a href="#home" class="logo">ML</a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="portfolio-content">
+
+      <section id="home" class="hero-section">
+        <p class="eyebrow">A personal archive</p>
+
+        <h1>
+          Michelle<br>
+          Lin
+        </h1>
+
+        <p>
+          Creative developer, curious thinker, and builder of thoughtful
+          digital experiences.
+        </p>
+
+        <a href="#projects" class="button">
+          Explore my work
+        </a>
+      </section>
+
+      <section id="about" class="content-card">
+        <span>01 / About</span>
+
+        <h2>
+          Ideas gathered<br>
+          from many places.
+        </h2>
+
+        <p>
+          I enjoy combining technology, design, and storytelling to create
+          meaningful digital experiences.
+        </p>
+      </section>
+
+      <section id="projects" class="content-card">
+        <span>02 / Projects</span>
+
+        <h2>Selected work</h2>
+
+        <div class="project-grid">
+          <article>
+            <small>Web development</small>
+            <h3>Project One</h3>
+            <p>A web experience built with intention.</p>
+          </article>
+
+          <article>
+            <small>Design and technology</small>
+            <h3>Project Two</h3>
+            <p>A visual and interactive experiment.</p>
+          </article>
+
+          <article>
+            <small>Creative coding</small>
+            <h3>Project Three</h3>
+            <p>A project exploring ideas through code.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="content-card">
+        <span>03 / Contact</span>
+
+        <h2>
+          Let’s create<br>
+          something meaningful.
+        </h2>
+
+        <a class="button" href="mailto:your-email@example.com">
+          Send me an email
+        </a>
+      </section>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
