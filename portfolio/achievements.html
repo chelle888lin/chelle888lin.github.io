@@ -42,27 +42,214 @@
     </main>
 
 
+    <!-- Education Popup -->
     <section class="achievement-popup" id="education-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
         <h2>Education</h2>
 
-        <p>
-            Pursuing a degree in Business Analytics at NUS.
-        </p>
+        <div class="education-timeline">
+
+            <article class="education-item">
+                <span class="education-period">
+                    Aug 2025 – Present
+                </span>
+
+                <h3>Bachelor of Information Technology</h3>
+
+                <p>
+                    National University of Singapore<br>
+                    Business Analytics specialisation
+                </p>
+            </article>
+
+            <article class="education-item">
+                <span class="education-period">
+                    2021 – 2024
+                </span>
+
+                <h3>Diploma in Digital Design &amp; Development</h3>
+
+                <p>
+                    Republic Polytechnic
+                </p>
+            </article>
+
+        </div>
+
     </section>
 
 
-    <section class="achievement-popup" id="learning-popup" aria-hidden="true">
+    <!-- Learning Journey Popup -->
+    <section class="achievement-popup learning-popup" id="learning-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
         <h2>Learning Journey</h2>
 
-        <p>
-            Always exploring new ideas, technologies and ways to grow.
+        <p class="popup-intro">
+            The experiences, courses and projects that shaped my interests.
         </p>
+
+        <!-- Tabs -->
+        <div class="learning-tabs">
+
+            <button class="learning-tab active" type="button" data-tab="projects-tab">
+                Projects &amp; Experiences
+            </button>
+
+            <button class="learning-tab" type="button" data-tab="certifications-tab">
+                Certifications
+            </button>
+
+        </div>
+
+
+        <!-- Projects and Experiences Tab -->
+        <div class="learning-tab-content active" id="projects-tab">
+
+            <article class="learning-item">
+                <h3>Lee Hsien Loong Smart Nation Competition</h3>
+
+                <p>
+                    Developed an indoor navigation application using QR codes
+                    and augmented reality.
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Excel/VBA Dashboard</h3>
+
+                <p>
+                    Developed a QA downtime dashboard.
+                </p>
+            </article>
+
+            <article class="learning-item financial-item">
+                <h3>Financial Technology Exposure</h3>
+
+                <p>
+                    Experience across wealth management, investment products
+                    and financial markets.
+                </p>
+
+                <div class="financial-table">
+
+                    <div class="financial-cell">
+                        <h4>Financial Domain Exposure</h4>
+
+                        <ul>
+                            <li>Bonds &amp; Fixed Income</li>
+                            <li>Investment Funds</li>
+                            <li>Equities</li>
+                            <li>Structured Investments</li>
+                            <li>Structured Deposits</li>
+                            <li>Loans</li>
+                            <li>Forex Trading</li>
+                            <li>Portfolio Analytics</li>
+                            <li>Client Outputs</li>
+                        </ul>
+                    </div>
+
+                    <div class="financial-cell">
+                        <h4>Systems &amp; Platforms</h4>
+
+                        <ul>
+                            <li>
+                                <strong>Murex</strong>
+                                <span>Financial markets and treasury systems</span>
+                            </li>
+
+                            <li>
+                                <strong>T24 (Temenos)</strong>
+                                <span>Core banking platform</span>
+                            </li>
+
+                            <li>
+                                <strong>SIBS</strong>
+                                <span>Core banking system</span>
+                            </li>
+
+                            <li>
+                                <strong>OCBC RoboInvest</strong>
+                                <span>Digital wealth management platform</span>
+                            </li>
+
+                            <li>
+                                <strong>Tosca</strong>
+                                <span>Test automation</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="learning-item">
+                <h3>Business Analytics</h3>
+
+                <p>
+                    Developing analytical capabilities through NUS coursework.
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Database Systems — Distinction</h3>
+
+                <p>
+                    SQL, MongoDB and Entity Relationship Diagrams.
+                </p>
+            </article>
+
+        </div>
+
+
+        <!-- Certifications Tab -->
+        <div class="learning-tab-content" id="certifications-tab">
+
+            <article class="learning-item">
+                <h3>Google Data Analytics Certificate</h3>
+
+                <p>
+                    Google
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Google Project Management Certificate</h3>
+
+                <p>
+                    Google
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Introduction to Finance and Accounting</h3>
+
+                <p>
+                    Wharton
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Automation Specialist Level 2</h3>
+
+                <p>
+                    Tricentis
+                </p>
+            </article>
+
+            <article class="learning-item">
+                <h3>Automation Specialist Level 1</h3>
+
+                <p>
+                    Tricentis
+                </p>
+            </article>
+
+        </div>
+
     </section>
 
 
@@ -131,7 +318,6 @@
 
 
     <script src="./script.js"></script>
-
     <script>
         const achievementMusic =
             document.getElementById("achievementMusic");
@@ -158,6 +344,9 @@
             );
         }
 
+
+        /* Open achievement popups */
+
         document.querySelectorAll(".achievement-orb").forEach((orb) => {
             orb.addEventListener("click", () => {
                 const popupId = orb.dataset.popup;
@@ -168,12 +357,40 @@
             });
         });
 
+
+        /* Close achievement popups */
+
         document.querySelectorAll(".close-popup").forEach((button) => {
             button.addEventListener("click", () => {
                 const popup = button.closest(".achievement-popup");
 
                 popup?.classList.remove("open");
                 popup?.setAttribute("aria-hidden", "true");
+            });
+        });
+
+
+        /* Learning Journey tabs */
+
+        document.querySelectorAll(".learning-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                const targetId = tab.dataset.tab;
+
+                document.querySelectorAll(".learning-tab").forEach((item) => {
+                    item.classList.remove("active");
+                });
+
+                document
+                    .querySelectorAll(".learning-tab-content")
+                    .forEach((content) => {
+                        content.classList.remove("active");
+                    });
+
+                tab.classList.add("active");
+
+                document
+                    .getElementById(targetId)
+                    ?.classList.add("active");
             });
         });
     </script>

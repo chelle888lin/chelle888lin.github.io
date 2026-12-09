@@ -1695,24 +1695,27 @@ body {
     top: 50%;
     left: 50%;
 
-    width: min(430px, 85vw);
-    min-height: 220px;
-    padding: 38px 34px;
+    width: min(430px, 82vw);
+    padding: 42px 38px;
 
-    color: #4e3020;
-    background: #f5e5bc;
-    border: 4px solid #b98543;
-    border-radius: 14px;
+    color: #4b2b1c;
+    background:
+        linear-gradient(rgba(255, 244, 207, 0.94), rgba(241, 215, 157, 0.94));
+
+    border: 8px solid #6d3d20;
+    outline: 2px solid #d7a653;
+    border-radius: 5px;
 
     box-shadow:
-        0 0 0 8px rgba(74, 37, 17, 0.65),
-        0 20px 55px rgba(0, 0, 0, 0.55);
+        0 0 0 5px rgba(47, 24, 13, 0.75),
+        0 22px 55px rgba(0, 0, 0, 0.6),
+        inset 0 0 35px rgba(161, 101, 39, 0.25);
 
     text-align: center;
 
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, -50%) scale(0.85);
+    transform: translate(-50%, -50%) scale(0.86) rotate(-1deg);
 
     transition:
         opacity 0.3s ease,
@@ -1723,33 +1726,42 @@ body {
 .achievement-popup.open {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
 }
 
 .achievement-popup h2 {
-    margin-top: 0;
+    margin: 0 0 22px;
+
     color: #754421;
-    font-size: 1.8rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
 }
 
 .achievement-popup p {
+    margin: 0;
+
     font-size: 1.05rem;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 .close-popup {
     position: absolute;
-    top: 8px;
-    right: 14px;
+    top: 12px;
+    right: 15px;
 
-    border: 0;
-    color: #754421;
-    background: transparent;
+    width: 27px;
+    height: 27px;
 
-    font-size: 1.7rem;
+    border: 1px solid #d7a653;
+    border-radius: 50%;
+
+    color: #fff3c8;
+    background: #754421;
+
+    font-size: 1rem;
+    line-height: 1;
     cursor: pointer;
 }
-
 /* Michelle typing on the balcony railing */
 
 .michelle-laptop-character {
@@ -1774,4 +1786,219 @@ body {
     transform-origin: 52% 82%;
 
     animation: gentleTypingSway 5s ease-in-out infinite;
+}
+
+.education-timeline {
+    margin-top: 24px;
+    text-align: left;
+}
+
+.education-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding-left: 20px;
+    border-left: 2px solid #c58b42;
+}
+
+.education-period {
+    color: #98652e;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.education-item h3 {
+    margin: 7px 0;
+    color: #754421;
+    font-size: 1.05rem;
+}
+
+.education-item p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   LEARNING JOURNEY POPUP
+   ========================================================= */
+
+.learning-popup {
+    width: min(560px, 88vw);
+    max-height: 78vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.learning-popup h2 {
+    text-align: center;
+}
+
+.popup-intro {
+    margin: -8px auto 24px;
+
+    color: #7a4b28;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.learning-section-title {
+    margin: 28px 0 8px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(117, 68, 33, 0.35);
+
+    color: #754421;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.learning-list {
+    text-align: left;
+}
+
+.learning-item {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(117, 68, 33, 0.25);
+}
+
+.learning-item:last-child {
+    border-bottom: 0;
+}
+
+.learning-item h3 {
+    margin: 0 0 6px;
+
+    color: #754421;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.learning-item p {
+    margin: 0;
+
+    color: #4e3020;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.credential-link {
+    display: inline-block;
+    margin-top: 9px;
+
+    color: #98652e;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.credential-link:hover {
+    color: #5e321b;
+    text-decoration: underline;
+}
+
+/* Popup scrollbar */
+
+.learning-popup::-webkit-scrollbar {
+    width: 6px;
+}
+
+.learning-popup::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.learning-popup::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(150, 98, 45, 0.7);
+}
+
+.learning-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 0;
+
+    border-bottom: 1px solid rgba(117, 68, 33, 0.45);
+}
+
+.learning-tab {
+    width: 100%;
+    padding: 12px 10px;
+
+    border: 1px solid rgba(117, 68, 33, 0.4);
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+
+    color: #754421;
+    background: rgba(255, 244, 207, 0.65);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.learning-tab:first-child {
+    border-right: 0;
+}
+
+.learning-tab:hover,
+.learning-tab.active {
+    color: #fff4d0;
+    background: #754421;
+}
+
+.learning-tab-content {
+    display: none;
+    padding-top: 6px;
+}
+
+.learning-tab-content.active {
+    display: block;
+}
+
+.financial-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.financial-cell {
+    padding: 14px;
+
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 244, 207, 0.35);
+}
+
+.financial-cell h4 {
+    margin: 0 0 10px;
+
+    color: #754421;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.financial-cell ul {
+    margin: 0;
+    padding-left: 17px;
+
+    color: #4e3020;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.financial-cell li::marker {
+    color: #c58b42;
+}
+
+@media (max-width: 600px) {
+    .financial-table {
+        grid-template-columns: 1fr;
+    }
 }
