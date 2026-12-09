@@ -37,6 +37,31 @@ if (backgroundMusic) {
     backgroundMusic.volume = 0.28;
 }
 
+/* =========================================================
+   GAME MENU
+   ========================================================= */
+
+const gameMenu = document.querySelector(".game-menu");
+const menuToggle = document.querySelector(".menu-toggle");
+
+if (gameMenu && menuToggle) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = gameMenu.classList.toggle("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!gameMenu.contains(event.target)) {
+            gameMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
 
 /* =========================================================
    STARFIELD
@@ -455,14 +480,16 @@ if (compass) {
         started = true;
         compass.disabled = true;
 
-        // Start music only after a user interaction
+        // Start music after the user's click
         if (backgroundMusic) {
+            backgroundMusic.volume = 0.28;
+
             backgroundMusic.play().catch((error) => {
                 console.warn("Music could not play:", error);
             });
         }
 
-        // Hide the instruction immediately
+        // Hide the instruction
         const instruction =
             document.querySelector(".instruction");
 
@@ -472,32 +499,20 @@ if (compass) {
             instruction.style.pointerEvents = "none";
         }
 
+        // Start the compass animation
         compass.classList.add("lid-opening");
 
+        // Start the light transition
         setTimeout(() => {
-            if (intro) {
-                intro.classList.add("compass-opened");
-            }
-
-            if (light) {
-                light.classList.add("expand");
-            }
+            intro?.classList.add("compass-opened");
+            light?.classList.add("expand");
         }, 1500);
 
+        // Finish transition, then open the study room
         setTimeout(() => {
-            if (intro) {
-                intro.classList.add("hide");
-            }
+            light?.classList.add("finished");
 
-            if (light) {
-                light.classList.add("finished");
-            }
-
-            if (portfolio) {
-                portfolio.classList.add("visible");
-            }
-
-            document.body.style.overflow = "auto";
+            window.location.href = "./study.html";
         }, 5100);
     });
 }
@@ -533,3 +548,31 @@ starAnimationFrame =
 
 environmentAnimationFrame =
     requestAnimationFrame(animateEnvironment);
+
+/* =========================================================
+   RESET COMPASS WHEN RETURNING TO LANDING PAGE
+   ========================================================= */
+
+window.addEventListener("pageshow", () => {
+  if (!intro || !compass) return;
+
+  intro.classList.remove("compass-opened", "hide");
+  compass.classList.remove("lid-opening");
+
+  if (light) {
+    light.classList.remove("expand", "finished");
+  }
+
+  const instruction =
+    document.querySelector(".instruction");
+
+  if (instruction) {
+    instruction.style.opacity = "1";
+    instruction.style.visibility = "visible";
+    instruction.style.pointerEvents = "auto";
+  }
+
+  compass.disabled = false;
+  started = false;
+  document.body.style.overflow = "hidden";
+});

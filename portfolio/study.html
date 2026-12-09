@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Michelle Lin | Study</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <section id="portfolio" class="visible" aria-hidden="false">
+
+        <canvas id="environmentFX"></canvas>
+
+        <!-- Michelle -->
+        <div class="michelle-character">
+            <img class="michelle-reading" src="./images/michelle-reading.png" alt="Michelle reading a book">
+
+            <img class="michelle-hair" src="./images/michelle-hair.png" alt="" aria-hidden="true">
+
+            <div class="michelle-name">
+                <span class="name-title">Michelle Lin</span>
+
+                <span class="name-intro">
+                    A curious mind.<br>
+                    An unconventional journey.<br>
+                    An unfinished story.
+                </span>
+            </div>
+        </div>
+
+        <!-- Foreground table -->
+        <div class="table-layer">
+            <img src="./images/table.webp" alt="">
+        </div>
+
+        <!-- About -->
+        <a class="world-link introduction-link" href="./about.html" aria-label="Read about Michelle">
+            <span class="npc-orb"></span>
+            <span class="world-label">About me</span>
+        </a>
+
+        <!-- Projects -->
+        <a class="world-link projects-link" href="./projects.html" aria-label="View Michelle's projects">
+            <span class="npc-orb"></span>
+            <span class="world-label">Projects</span>
+        </a>
+
+        <!-- Achievements -->
+        <a class="world-link achievements-link" href="./achievements.html" aria-label="View Michelle's achievements">
+            <span class="npc-orb"></span>
+            <span class="world-label">Achievements</span>
+        </a>
+
+    </section>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./audio/ambient-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <nav class="game-menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+            ☰ Menu
+        </button>
+
+        <div class="menu-panel" id="menu-panel">
+            <a href="./study.html">Study</a>
+            <a href="./about.html">About Me</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./achievements.html">Achievements</a>
+        </div>
+    </nav>
+
+    <script src="./script.js"></script>
+
+    <audio id="backgroundMusic" loop preload="auto" autoplay>
+        <source src="./audio/ambient-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.querySelector("#backgroundMusic");
+
+        music.volume = 0.28;
+
+        music.play().catch(() => {
+            document.addEventListener("click", () => {
+                music.play();
+            }, { once: true });
+        });
+    </script>
+
+</body>
+
+</html>
