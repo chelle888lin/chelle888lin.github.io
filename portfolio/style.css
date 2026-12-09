@@ -1615,8 +1615,7 @@ body {
     inset: 0;
     z-index: 0;
 
-    background: url("./images/achievements-library.webp")
-        center / cover no-repeat;
+    background: url("./images/achievements-library.webp") center / cover no-repeat;
 }
 
 /* Shared clickable orb hotspot */
@@ -1749,4 +1748,30 @@ body {
 
     font-size: 1.7rem;
     cursor: pointer;
+}
+
+/* Michelle typing on the balcony railing */
+
+.michelle-laptop-character {
+    position: fixed;
+    z-index: 20;
+
+    right: 18.5%;
+    bottom: 12%;
+
+    width: clamp(200px, 18vw, 310px);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.michelle-laptop-character img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    image-rendering: pixelated;
+    transform-origin: 52% 82%;
+
+    animation: gentleTypingSway 5s ease-in-out infinite;
 }

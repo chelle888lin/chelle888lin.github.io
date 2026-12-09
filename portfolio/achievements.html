@@ -14,37 +14,27 @@
 
     <main class="achievement-library">
 
-        <button class="achievement-orb education-orb"
-            type="button"
-            data-popup="education-popup">
+        <button class="achievement-orb education-orb" type="button" data-popup="education-popup">
             <span class="npc-orb"></span>
             <span class="world-label">Education</span>
         </button>
 
-        <button class="achievement-orb learning-orb"
-            type="button"
-            data-popup="learning-popup">
+        <button class="achievement-orb learning-orb" type="button" data-popup="learning-popup">
             <span class="npc-orb"></span>
             <span class="world-label">Learning Journey</span>
         </button>
 
-        <button class="achievement-orb skills-orb"
-            type="button"
-            data-popup="skills-popup">
+        <button class="achievement-orb skills-orb" type="button" data-popup="skills-popup">
             <span class="npc-orb"></span>
             <span class="world-label">Skills</span>
         </button>
 
-        <button class="achievement-orb career-orb"
-            type="button"
-            data-popup="career-popup">
+        <button class="achievement-orb career-orb" type="button" data-popup="career-popup">
             <span class="npc-orb"></span>
             <span class="world-label">Career Milestones</span>
         </button>
 
-        <button class="achievement-orb personal-orb"
-            type="button"
-            data-popup="personal-popup">
+        <button class="achievement-orb personal-orb" type="button" data-popup="personal-popup">
             <span class="npc-orb"></span>
             <span class="world-label">Personal Achievements</span>
         </button>
@@ -52,9 +42,7 @@
     </main>
 
 
-    <section class="achievement-popup"
-        id="education-popup"
-        aria-hidden="true">
+    <section class="achievement-popup" id="education-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
@@ -66,9 +54,7 @@
     </section>
 
 
-    <section class="achievement-popup"
-        id="learning-popup"
-        aria-hidden="true">
+    <section class="achievement-popup" id="learning-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
@@ -80,9 +66,7 @@
     </section>
 
 
-    <section class="achievement-popup"
-        id="skills-popup"
-        aria-hidden="true">
+    <section class="achievement-popup" id="skills-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
@@ -95,9 +79,7 @@
     </section>
 
 
-    <section class="achievement-popup"
-        id="career-popup"
-        aria-hidden="true">
+    <section class="achievement-popup" id="career-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
@@ -110,9 +92,7 @@
     </section>
 
 
-    <section class="achievement-popup"
-        id="personal-popup"
-        aria-hidden="true">
+    <section class="achievement-popup" id="personal-popup" aria-hidden="true">
 
         <button class="close-popup" type="button">×</button>
 
@@ -127,12 +107,7 @@
 
     <nav class="game-menu">
 
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="menu-panel">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menu-panel">
             ☰ Menu
         </button>
 
@@ -151,9 +126,7 @@
 
 
     <audio id="achievementMusic" loop preload="auto">
-        <source
-            src="./audio/The Greatest Showman - A Million Dreams Piano.mp3"
-            type="audio/mpeg">
+        <source src="./audio/The Greatest Showman - A Million Dreams Piano.mp3" type="audio/mpeg">
     </audio>
 
 
@@ -167,7 +140,7 @@
             achievementMusic.volume = 0.28;
 
             const startAchievementMusic = () => {
-                achievementMusic.play().catch(() => {});
+                achievementMusic.play().catch(() => { });
             };
 
             startAchievementMusic();
@@ -204,6 +177,10 @@
             });
         });
     </script>
+
+    <div class="michelle-laptop-character">
+        <img class="laptop-body" src="./images/michelle-laptop2.png" alt="Michelle typing on her laptop">
+    </div>
 
 </body>
 
