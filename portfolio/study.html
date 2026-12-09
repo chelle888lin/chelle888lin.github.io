@@ -72,6 +72,10 @@
             <a href="./about.html">About Me</a>
             <a href="./projects.html">Projects</a>
             <a href="./achievements.html">Achievements</a>
+
+            <a class="logout-link" href="./index.html">
+                Logout
+            </a>
         </div>
     </nav>
 
@@ -82,15 +86,26 @@
     </audio>
 
     <script>
-        const music = document.querySelector("#backgroundMusic");
+        const backgroundMusic =
+            document.querySelector("#backgroundMusic");
 
-        music.volume = 0.28;
+        if (backgroundMusic) {
+            backgroundMusic.volume = 0.28;
 
-        music.play().catch(() => {
-            document.addEventListener("click", () => {
-                music.play();
-            }, { once: true });
-        });
+            backgroundMusic.play().catch(() => {
+                const startMusic = () => {
+                    backgroundMusic.play().catch(() => { });
+                };
+
+                document.addEventListener("click", startMusic, {
+                    once: true
+                });
+
+                document.addEventListener("keydown", startMusic, {
+                    once: true
+                });
+            });
+        }
     </script>
 
 </body>

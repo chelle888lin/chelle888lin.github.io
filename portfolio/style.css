@@ -1404,10 +1404,9 @@ body {
 
 .game-menu {
   position: fixed;
-  z-index: 200;
+  z-index: 9999;
   top: 24px;
   right: 28px;
-  font-family: Georgia, "Times New Roman", serif;
 }
 
 .menu-toggle {
