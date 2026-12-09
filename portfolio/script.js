@@ -576,3 +576,17 @@ window.addEventListener("pageshow", () => {
   started = false;
   document.body.style.overflow = "hidden";
 });
+
+const contactOrb = document.getElementById("contactOrb");
+const contactPopup = document.getElementById("contactPopup");
+const closeContact = document.getElementById("closeContact");
+
+contactOrb?.addEventListener("click", () => {
+    contactPopup.classList.add("open");
+    contactPopup.setAttribute("aria-hidden", "false");
+});
+
+closeContact?.addEventListener("click", () => {
+    contactPopup.classList.remove("open");
+    contactPopup.setAttribute("aria-hidden", "true");
+});

@@ -927,6 +927,89 @@ body {
     height: 33%;
 }
 
+.contact-link {
+    position: fixed;
+    z-index: 100;
+
+    left: 51%;
+    top: 50%;
+    width: 12%;
+    height: 14%;
+
+    display: block;
+    cursor: pointer;
+    background: transparent;
+    border-radius: 35%;
+    text-decoration: none;
+}
+
+.contact-link {
+    appearance: none;
+    font: inherit;
+    border: 0;
+}
+
+.contact-popup {
+    position: fixed;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+
+    width: min(360px, 85vw);
+    padding: 30px;
+
+    color: #fff1cf;
+    background: rgba(49, 25, 13, 0.97);
+    border: 1px solid #e7bd70;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.9);
+    transition: 0.25s ease;
+}
+
+.contact-popup.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.contact-popup h2 {
+    margin-top: 0;
+    color: #f4d58f;
+}
+
+.contact-popup a {
+    display: block;
+    margin: 12px 0;
+    padding: 12px;
+
+    border-radius: 10px;
+    color: #fff1cf;
+    background: rgba(255, 218, 145, 0.12);
+    text-decoration: none;
+}
+
+.contact-popup a:hover {
+    color: #3d2418;
+    background: #f0d99f;
+}
+
+.close-contact {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+
+    border: 0;
+    color: #f9dfaa;
+    background: transparent;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
 /* =========================================================
    NPC GLOWING ORB
    ========================================================= */
@@ -1021,6 +1104,19 @@ body {
     transition:
         opacity 0.3s ease,
         transform 0.3s ease;
+}
+
+.contact-link .world-label {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.contact-link:hover .world-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
 }
 
 .world-link:hover .world-label,
@@ -1173,11 +1269,9 @@ body {
 
     color: #fff4c9;
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             rgba(48, 25, 16, 0.96),
-            rgba(91, 48, 24, 0.93)
-        );
+            rgba(91, 48, 24, 0.93));
 
     border: 1px solid rgba(255, 224, 145, 0.9);
     border-radius: 9px;
@@ -1236,6 +1330,7 @@ body {
     visibility: visible;
     transform: translate(-50%, 0) rotate(-1deg);
 }
+
 /* Show the name on hover */
 .michelle-character:hover .michelle-name {
     opacity: 1;
@@ -1259,8 +1354,7 @@ body {
     image-rendering: pixelated;
 
     filter:
-        drop-shadow(8px 12px 0 rgba(45, 22, 12, 0.45))
-        drop-shadow(0 0 16px rgba(255, 205, 120, 0.3));
+        drop-shadow(8px 12px 0 rgba(45, 22, 12, 0.45)) drop-shadow(0 0 16px rgba(255, 205, 120, 0.3));
 }
 
 /* Hair sits above the complete character */
@@ -1285,6 +1379,7 @@ body {
 
 /* Natural hair movement */
 @keyframes hairBreeze {
+
     0%,
     100% {
         transform: translateX(0) rotate(0deg) skewX(0deg);
@@ -1340,62 +1435,62 @@ body {
 }
 
 .floating-scrolls {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
 
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 
-  pointer-events: none;
-  user-select: none;
-  image-rendering: pixelated;
+    pointer-events: none;
+    user-select: none;
+    image-rendering: pixelated;
 
-  opacity: 0;
-  transform-origin: center;
-  animation:
-    scrollLayerReveal 2s ease-out 1.4s forwards,
-    scrollLayerSway 7s ease-in-out 3.4s infinite alternate;
+    opacity: 0;
+    transform-origin: center;
+    animation:
+        scrollLayerReveal 2s ease-out 1.4s forwards,
+        scrollLayerSway 7s ease-in-out 3.4s infinite alternate;
 }
 
 .scroll-stage {
-  position: relative;
-  z-index: 4;
+    position: relative;
+    z-index: 4;
 }
 
 @keyframes scrollLayerReveal {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
 
-  to {
-    opacity: 0.92;
-    transform: scale(1);
-  }
+    to {
+        opacity: 0.92;
+        transform: scale(1);
+    }
 }
 
 @keyframes scrollLayerSway {
-  0% {
-    transform: translate3d(-0.5%, 0, 0) rotate(-0.3deg);
-  }
+    0% {
+        transform: translate3d(-0.5%, 0, 0) rotate(-0.3deg);
+    }
 
-  50% {
-    transform: translate3d(0.5%, -0.4%, 0) rotate(0.25deg);
-  }
+    50% {
+        transform: translate3d(0.5%, -0.4%, 0) rotate(0.25deg);
+    }
 
-  100% {
-    transform: translate3d(-0.3%, 0.3%, 0) rotate(-0.15deg);
-  }
+    100% {
+        transform: translate3d(-0.3%, 0.3%, 0) rotate(-0.15deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-scrolls {
-    animation: none;
-    opacity: 0.92;
-    transform: none;
-  }
+    .floating-scrolls {
+        animation: none;
+        opacity: 0.92;
+        transform: none;
+    }
 }
 
 /* =========================================================
@@ -1403,105 +1498,105 @@ body {
    ========================================================= */
 
 .game-menu {
-  position: fixed;
-  z-index: 9999;
-  top: 24px;
-  right: 28px;
+    position: fixed;
+    z-index: 9999;
+    top: 24px;
+    right: 28px;
 }
 
 .menu-toggle {
-  padding: 12px 20px;
-  border: 1px solid rgba(255, 220, 150, 0.8);
-  border-radius: 999px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 220, 150, 0.8);
+    border-radius: 999px;
 
-  color: #fff1cf;
-  background: rgba(54, 28, 14, 0.86);
+    color: #fff1cf;
+    background: rgba(54, 28, 14, 0.86);
 
-  font: inherit;
-  font-size: 0.95rem;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
 
-  box-shadow:
-    0 5px 18px rgba(0, 0, 0, 0.35),
-    inset 0 0 10px rgba(255, 200, 110, 0.1);
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.35),
+        inset 0 0 10px rgba(255, 200, 110, 0.1);
 
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
 }
 
 .menu-toggle:hover {
-  background: rgba(113, 64, 28, 0.95);
-  transform: translateY(-2px);
+    background: rgba(113, 64, 28, 0.95);
+    transform: translateY(-2px);
 }
 
 .menu-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
-  width: 175px;
-  margin-top: 10px;
-  padding: 12px;
+    width: 175px;
+    margin-top: 10px;
+    padding: 12px;
 
-  border: 1px solid rgba(255, 220, 150, 0.65);
-  border-radius: 16px;
+    border: 1px solid rgba(255, 220, 150, 0.65);
+    border-radius: 16px;
 
-  background: rgba(48, 25, 13, 0.92);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
+    background: rgba(48, 25, 13, 0.92);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
 
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: 0.3s ease;
 }
 
 .game-menu.open .menu-panel {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
 .menu-panel a {
-  padding: 10px 12px;
-  border-radius: 9px;
+    padding: 10px 12px;
+    border-radius: 9px;
 
-  color: #fff0ce;
-  font-size: 0.95rem;
-  text-decoration: none;
+    color: #fff0ce;
+    font-size: 0.95rem;
+    text-decoration: none;
 
-  transition:
-    color 0.25s ease,
-    background 0.25s ease;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
 }
 
 .menu-panel a:hover {
-  color: #3d2418;
-  background: #f0d99f;
+    color: #3d2418;
+    background: #f0d99f;
 }
 
 @media (max-width: 600px) {
-  .game-menu {
-    top: 15px;
-    right: 15px;
-  }
+    .game-menu {
+        top: 15px;
+        right: 15px;
+    }
 
-  .menu-panel {
-    width: 160px;
-  }
+    .menu-panel {
+        width: 160px;
+    }
 }
 
 .compass-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .compass-link:focus-visible {
-  outline: 2px solid #ffe7a1;
-  outline-offset: 10px;
-  border-radius: 50%;
+    outline: 2px solid #ffe7a1;
+    outline-offset: 10px;
+    border-radius: 50%;
 }
