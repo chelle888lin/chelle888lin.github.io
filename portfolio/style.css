@@ -1600,3 +1600,153 @@ body {
     outline-offset: 10px;
     border-radius: 50%;
 }
+
+/* =========================================================
+   ACHIEVEMENTS LIBRARY
+   ========================================================= */
+
+.achievements-page {
+    overflow: hidden;
+    background: #21130d;
+}
+
+.achievement-library {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background: url("./images/achievements-library.webp")
+        center / cover no-repeat;
+}
+
+/* Shared clickable orb hotspot */
+
+.achievement-orb {
+    position: fixed;
+    z-index: 10;
+
+    width: 90px;
+    height: 90px;
+
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+    appearance: none;
+}
+
+/* Orb placement */
+
+.education-orb {
+    left: 5%;
+    top: 52%;
+}
+
+.learning-orb {
+    left: 25%;
+    top: 30%;
+}
+
+.skills-orb {
+    left: 50%;
+    top: 72%;
+}
+
+.career-orb {
+    right: 6.5%;
+    top: 45%;
+}
+
+.personal-orb {
+    right: 9.5%;
+    bottom: 8%;
+}
+
+/* Reuse your existing label style, but make sure it appears */
+
+.achievement-orb .world-label {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 34px);
+
+    transform: translateX(-50%) translateY(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    white-space: nowrap;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.achievement-orb:hover .world-label,
+.achievement-orb:focus-visible .world-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Popup */
+
+.achievement-popup {
+    position: fixed;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+
+    width: min(430px, 85vw);
+    min-height: 220px;
+    padding: 38px 34px;
+
+    color: #4e3020;
+    background: #f5e5bc;
+    border: 4px solid #b98543;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 0 8px rgba(74, 37, 17, 0.65),
+        0 20px 55px rgba(0, 0, 0, 0.55);
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.85);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+}
+
+.achievement-popup.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.achievement-popup h2 {
+    margin-top: 0;
+    color: #754421;
+    font-size: 1.8rem;
+}
+
+.achievement-popup p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.close-popup {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+
+    border: 0;
+    color: #754421;
+    background: transparent;
+
+    font-size: 1.7rem;
+    cursor: pointer;
+}

@@ -590,3 +590,22 @@ closeContact?.addEventListener("click", () => {
     contactPopup.classList.remove("open");
     contactPopup.setAttribute("aria-hidden", "true");
 });
+
+document.querySelectorAll(".achievement-orb").forEach((orb) => {
+    orb.addEventListener("click", () => {
+        const popupId = orb.dataset.popup;
+        const popup = document.getElementById(popupId);
+
+        popup?.classList.add("open");
+        popup?.setAttribute("aria-hidden", "false");
+    });
+});
+
+document.querySelectorAll(".close-popup").forEach((button) => {
+    button.addEventListener("click", () => {
+        const popup = button.closest(".achievement-popup");
+
+        popup?.classList.remove("open");
+        popup?.setAttribute("aria-hidden", "true");
+    });
+});

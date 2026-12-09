@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Michelle Lin | Achievements</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="achievements-page">
+
+    <main class="achievement-library">
+
+        <button class="achievement-orb education-orb"
+            type="button"
+            data-popup="education-popup">
+            <span class="npc-orb"></span>
+            <span class="world-label">Education</span>
+        </button>
+
+        <button class="achievement-orb learning-orb"
+            type="button"
+            data-popup="learning-popup">
+            <span class="npc-orb"></span>
+            <span class="world-label">Learning Journey</span>
+        </button>
+
+        <button class="achievement-orb skills-orb"
+            type="button"
+            data-popup="skills-popup">
+            <span class="npc-orb"></span>
+            <span class="world-label">Skills</span>
+        </button>
+
+        <button class="achievement-orb career-orb"
+            type="button"
+            data-popup="career-popup">
+            <span class="npc-orb"></span>
+            <span class="world-label">Career Milestones</span>
+        </button>
+
+        <button class="achievement-orb personal-orb"
+            type="button"
+            data-popup="personal-popup">
+            <span class="npc-orb"></span>
+            <span class="world-label">Personal Achievements</span>
+        </button>
+
+    </main>
+
+
+    <section class="achievement-popup"
+        id="education-popup"
+        aria-hidden="true">
+
+        <button class="close-popup" type="button">×</button>
+
+        <h2>Education</h2>
+
+        <p>
+            Pursuing a degree in Business Analytics at NUS.
+        </p>
+    </section>
+
+
+    <section class="achievement-popup"
+        id="learning-popup"
+        aria-hidden="true">
+
+        <button class="close-popup" type="button">×</button>
+
+        <h2>Learning Journey</h2>
+
+        <p>
+            Always exploring new ideas, technologies and ways to grow.
+        </p>
+    </section>
+
+
+    <section class="achievement-popup"
+        id="skills-popup"
+        aria-hidden="true">
+
+        <button class="close-popup" type="button">×</button>
+
+        <h2>Skills</h2>
+
+        <p>
+            Software testing, development, data analysis and
+            creative problem-solving.
+        </p>
+    </section>
+
+
+    <section class="achievement-popup"
+        id="career-popup"
+        aria-hidden="true">
+
+        <button class="close-popup" type="button">×</button>
+
+        <h2>Career Milestones</h2>
+
+        <p>
+            Experience in software testing and financial technology
+            at OCBC.
+        </p>
+    </section>
+
+
+    <section class="achievement-popup"
+        id="personal-popup"
+        aria-hidden="true">
+
+        <button class="close-popup" type="button">×</button>
+
+        <h2>Personal Achievements</h2>
+
+        <p>
+            Every project, challenge and unexpected idea has become
+            part of the journey.
+        </p>
+    </section>
+
+
+    <nav class="game-menu">
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-panel">
+            ☰ Menu
+        </button>
+
+        <div class="menu-panel" id="menu-panel">
+            <a href="./study.html">Study</a>
+            <a href="./about.html">About Me</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./achievements.html">Achievements</a>
+
+            <a class="logout-link" href="./index.html">
+                Logout
+            </a>
+        </div>
+
+    </nav>
+
+
+    <audio id="achievementMusic" loop preload="auto">
+        <source
+            src="./audio/The Greatest Showman - A Million Dreams Piano.mp3"
+            type="audio/mpeg">
+    </audio>
+
+
+    <script src="./script.js"></script>
+
+    <script>
+        const achievementMusic =
+            document.getElementById("achievementMusic");
+
+        if (achievementMusic) {
+            achievementMusic.volume = 0.28;
+
+            const startAchievementMusic = () => {
+                achievementMusic.play().catch(() => {});
+            };
+
+            startAchievementMusic();
+
+            document.addEventListener(
+                "click",
+                startAchievementMusic,
+                { once: true }
+            );
+
+            document.addEventListener(
+                "keydown",
+                startAchievementMusic,
+                { once: true }
+            );
+        }
+
+        document.querySelectorAll(".achievement-orb").forEach((orb) => {
+            orb.addEventListener("click", () => {
+                const popupId = orb.dataset.popup;
+                const popup = document.getElementById(popupId);
+
+                popup?.classList.add("open");
+                popup?.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        document.querySelectorAll(".close-popup").forEach((button) => {
+            button.addEventListener("click", () => {
+                const popup = button.closest(".achievement-popup");
+
+                popup?.classList.remove("open");
+                popup?.setAttribute("aria-hidden", "true");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
