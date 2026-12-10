@@ -1762,6 +1762,7 @@ body {
     line-height: 1;
     cursor: pointer;
 }
+
 /* Michelle typing on the balcony railing */
 
 .michelle-laptop-character {
@@ -2068,10 +2069,8 @@ body {
     text-align: left;
     color: #56351f;
     background:
-        linear-gradient(
-            rgba(255, 244, 207, 0.96),
-            rgba(244, 220, 167, 0.96)
-        );
+        linear-gradient(rgba(255, 244, 207, 0.96),
+            rgba(244, 220, 167, 0.96));
     border: 8px solid #8e5c2d;
     border-radius: 6px 14px 9px 6px;
     box-shadow:
@@ -2982,4 +2981,335 @@ body {
         opacity: 1;
         filter: brightness(1);
     }
+}
+
+/* =====================================================
+   PROJECTS PAGE
+===================================================== */
+
+.projects-page {
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        url("./images/projects-room.webp") center center / cover no-repeat fixed;
+}
+
+.projects-room {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+}
+
+.project-hologram {
+    position: relative;
+    z-index: 2;
+
+    width: min(37vw, 760px);
+    height: min(43vh, 520px);
+
+    padding: 28px 78px 40px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    color: #f2ffff;
+    text-align: center;
+
+    /* Light readable shadow without making the background too dark */
+    background: rgba(0, 15, 60, 0.38);
+
+    /* Remove the coded duplicate border */
+    border: none;
+    border-radius: 0;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.22),
+        inset 0 0 28px rgba(0, 35, 50, 0.16);
+
+    backdrop-filter: blur(1px);
+
+    pointer-events: auto;
+
+    /* Move the coded content upward */
+    transform: translateY(-15vh);
+}
+
+/* Remove all additional hologram lines */
+.project-hologram::before,
+.project-hologram::after {
+    display: none;
+}
+
+.project-track {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+}
+
+.project-slide {
+    display: none;
+
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.project-slide.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    animation: projectAppear 0.4s ease both;
+}
+
+/* Project number */
+.project-number {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #e5ffff;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 9px #54eaff;
+}
+
+/* Category */
+.project-category {
+    max-width: 540px;
+    margin: 4px auto 8px;
+
+    color: #f0ffff;
+    font-size: clamp(0.8rem, 1.1vw, 0.98rem);
+    font-weight: bold;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+/* Project title */
+.project-slide h1 {
+    max-width: 560px;
+    font-size: 2rem;
+
+    margin: 4px auto 6px;
+
+    color: #ffffff;
+    font-size: clamp(1.65rem, 2.8vw, 2.55rem);
+    line-height: 1.08;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 10px #54eaff,
+        0 0 18px rgba(84, 234, 255, 0.65);
+}
+
+/* Project subtitle */
+.project-slide h2 {
+    max-width: 540px;
+
+    margin: 0 auto 12px;
+
+    color: #efffff;
+    font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+/* Description */
+.project-slide p {
+    max-width: 500px;
+
+    margin: 7px auto;
+
+    color: #f5ffff;
+    font-size: clamp(0.82rem, 1.05vw, 1rem);
+    line-height: 1.3;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 7px #42dff5;
+}
+
+/* Project tools */
+.project-slide .project-tools {
+    max-width: 540px;
+
+    margin-top: 10px;
+
+    color: #b9f8ff;
+    font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+    font-weight: bold;
+    line-height: 1.35;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+/* Arrow buttons */
+.project-arrow {
+    position: absolute;
+    top: 52%;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    color: #e5ffff;
+    background: rgba(0, 95, 115, 0.38);
+
+    border: 1px solid #8cf1ff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #54eaff,
+        0 0 16px rgba(84, 234, 255, 0.65);
+
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+}
+
+.project-arrow:hover {
+    background: rgba(0, 160, 185, 0.55);
+}
+
+.project-prev {
+    left: 5px;
+}
+
+.project-next {
+    right: 5px;
+}
+
+/* Navigation dots */
+.project-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    z-index: 5;
+
+    display: flex;
+    gap: 8px;
+
+    transform: translateX(-50%);
+}
+
+.project-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+
+    background: rgba(185, 246, 255, 0.3);
+
+    border: 1px solid #9df6ff;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.project-dot.active {
+    background: #bafaff;
+
+    box-shadow:
+        0 0 7px #ffffff,
+        0 0 14px #54eaff;
+}
+
+/* Slide animation */
+@keyframes projectAppear {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    .project-hologram {
+        overflow: visible;
+    }
+
+    .project-prev {
+        left: -12px;
+    }
+
+    .project-next {
+        right: -12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-hologram {
+        width: 84vw;
+        height: 48vh;
+        padding: 30px 38px 45px;
+
+        transform: translateY(-7vh);
+    }
+
+    .project-slide h1 {
+        font-size: 1.65rem;
+    }
+
+    .project-slide h2 {
+        font-size: 1rem;
+    }
+
+    .project-slide p {
+        font-size: 0.82rem;
+    }
+
+    .project-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .project-hologram {
+        overflow: visible;
+    }
+
+    .project-prev {
+        left: -12px;
+    }
+
+    .project-next {
+        right: -12px;
+    }
+}
+
+.project-slide.active {
+    position: relative;
+    top: -24px;
 }

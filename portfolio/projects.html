@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Michelle Lin | Projects</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="projects-page">
+
+    <main class="projects-room">
+
+        <section class="project-hologram" aria-label="Project showcase">
+
+            <div class="project-track">
+
+                <!-- Project 1 -->
+                <article class="project-slide active">
+
+                    <span class="project-number">01 / 05</span>
+
+                    <p class="project-category">
+                        Featured Project · NUS Software Engineering
+                    </p>
+
+                    <h1>Get That Bag</h1>
+
+                    <h2>Personal Finance Application</h2>
+
+                    <p>
+                        A personal finance application designed to help users
+                        track expenses, manage budgets, organise spending
+                        categories and monitor bills through a central dashboard.
+                    </p>
+
+                    <p class="project-tools">
+                        Expense Tracking · Budgets · Categories · Bills · Dashboard
+                    </p>
+
+                </article>
+
+
+                <!-- Project 2 -->
+                <article class="project-slide">
+
+                    <span class="project-number">02 / 05</span>
+
+                    <p class="project-category">
+                        Innovation Project · Republic Polytechnic
+                    </p>
+
+                    <h1>Smart Campus Navigation</h1>
+
+                    <h2>Indoor Navigation Application</h2>
+
+                    <p>
+                        An indoor navigation application using QR codes,
+                        Android Studio and Unity AR to help users navigate
+                        unfamiliar campus spaces.
+                    </p>
+
+                    <p class="project-tools">
+                        QR Codes · Android Studio · Unity · Augmented Reality
+                    </p>
+
+                </article>
+
+
+                <!-- Project 3 -->
+                <article class="project-slide">
+
+                    <span class="project-number">03 / 05</span>
+
+                    <p class="project-category">
+                        Process Improvement · OCBC
+                    </p>
+
+                    <h1>QA Downtime Dashboard</h1>
+
+                    <h2>Excel/VBA Dashboard</h2>
+
+                    <p>
+                        An Excel/VBA dashboard created to support downtime
+                        tracking, improve visibility of operational issues
+                        and streamline reporting processes.
+                    </p>
+
+                    <p class="project-tools">
+                        Excel · VBA · Automation · QA · Dashboard
+                    </p>
+
+                </article>
+
+
+                <!-- Project 4 -->
+                <article class="project-slide">
+
+                    <span class="project-number">04 / 05</span>
+
+                    <p class="project-category">
+                        Technical Project · Republic Polytechnic
+                    </p>
+
+                    <h1>Database Design &amp; Management</h1>
+
+                    <h2>Database Systems Coursework</h2>
+
+                    <p>
+                        A database design project involving SQL, MongoDB,
+                        entity relationship diagrams, database structures
+                        and query development.
+                    </p>
+
+                    <p class="project-tools">
+                        SQL · MongoDB · ERD · Data Modelling · Queries
+                    </p>
+
+                </article>
+
+
+                <!-- Project 5 -->
+                <article class="project-slide">
+
+                    <span class="project-number">05 / 05</span>
+
+                    <p class="project-category">
+                        Runner-up Project · NCS × Girls in Tech
+                    </p>
+
+                    <h1>AI-Powered ESG Report</h1>
+
+                    <h2>Hackathon Project</h2>
+
+                    <p>
+                        An AI-powered solution proposed to improve the
+                        generation and organisation of ESG reports. The
+                        project achieved runner-up in the hackathon.
+                    </p>
+
+                    <p class="project-tools">
+                        Artificial Intelligence · ESG · Reporting · Hackathon
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- Carousel controls -->
+            <button
+                class="project-arrow project-prev"
+                type="button"
+                aria-label="Previous project"
+            >
+                ←
+            </button>
+
+            <button
+                class="project-arrow project-next"
+                type="button"
+                aria-label="Next project"
+            >
+                →
+            </button>
+
+            <div
+                class="project-dots"
+                aria-label="Project navigation"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Navigation menu -->
+    <nav class="game-menu">
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-panel"
+        >
+            ☰ Menu
+        </button>
+
+        <div
+            class="menu-panel"
+            id="menu-panel"
+        >
+            <a href="./study.html">Study</a>
+            <a href="./about.html">About Me</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./achievements.html">Achievements</a>
+            <a class="logout-link" href="./index.html">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <script src="./script.js"></script>
+
+
+    <script>
+        const slides =
+            document.querySelectorAll(".project-slide");
+
+        const previousButton =
+            document.querySelector(".project-prev");
+
+        const nextButton =
+            document.querySelector(".project-next");
+
+        const dotsContainer =
+            document.querySelector(".project-dots");
+
+        const hologram =
+            document.querySelector(".project-hologram");
+
+        let currentProject = 0;
+
+
+        /* Create navigation dots */
+        slides.forEach((slide, index) => {
+            const dot =
+                document.createElement("button");
+
+            dot.type = "button";
+            dot.className = "project-dot";
+
+            dot.setAttribute(
+                "aria-label",
+                `Show project ${index + 1}`
+            );
+
+            dot.addEventListener("click", () => {
+                currentProject = index;
+                showProject(currentProject);
+            });
+
+            dotsContainer.appendChild(dot);
+        });
+
+
+        const dots =
+            document.querySelectorAll(".project-dot");
+
+
+        /* Display selected project */
+        function showProject(index) {
+            slides.forEach((slide) => {
+                slide.classList.remove(
+                    "active",
+                    "slide-left",
+                    "slide-right"
+                );
+            });
+
+            slides[index].classList.add("active");
+
+            dots.forEach((dot, dotIndex) => {
+                dot.classList.toggle(
+                    "active",
+                    dotIndex === index
+                );
+            });
+        }
+
+
+        /* Next project */
+        nextButton.addEventListener("click", () => {
+            currentProject =
+                (currentProject + 1) % slides.length;
+
+            showProject(currentProject);
+        });
+
+
+        /* Previous project */
+        previousButton.addEventListener("click", () => {
+            currentProject =
+                (currentProject - 1 + slides.length) %
+                slides.length;
+
+            showProject(currentProject);
+        });
+
+
+        /* Keyboard navigation */
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                nextButton.click();
+            }
+
+            if (event.key === "ArrowLeft") {
+                previousButton.click();
+            }
+        });
+
+
+        /* Touch swipe navigation */
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        hologram.addEventListener("touchstart", (event) => {
+            touchStartX =
+                event.changedTouches[0].screenX;
+        });
+
+        hologram.addEventListener("touchend", (event) => {
+            touchEndX =
+                event.changedTouches[0].screenX;
+
+            const swipeDistance =
+                touchEndX - touchStartX;
+
+            if (Math.abs(swipeDistance) < 50) {
+                return;
+            }
+
+            if (swipeDistance < 0) {
+                nextButton.click();
+            } else {
+                previousButton.click();
+            }
+        });
+
+
+        /* Start on the first project */
+        showProject(currentProject);
+    </script>
+
+</body>
+
+</html>
