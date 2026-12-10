@@ -2485,3 +2485,463 @@ body {
         display: none;
     }
 }
+
+.op-photo-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.op-photo-gallery.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.op-photo {
+    position: absolute;
+    width: 155px;
+    margin: 0;
+    padding: 8px 8px 24px;
+    background: #fff8df;
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.op-photo img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* Left side */
+.op-photo-1 {
+    top: 23%;
+    left: 5%;
+    transform: rotate(-8deg);
+}
+
+.op-photo-2 {
+    top: 64%;
+    left: 4%;
+    transform: rotate(6deg);
+}
+
+/* Right side */
+.op-photo-3 {
+    top: 25%;
+    right: 5%;
+    transform: rotate(7deg);
+}
+
+.op-photo-4 {
+    top: 66%;
+    right: 4%;
+    transform: rotate(-6deg);
+}
+
+.op-photo-5 {
+    top: 40%;
+    left: 18%;
+    transform: rotate(5deg);
+}
+
+.op-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 58px;
+    height: 18px;
+    background: rgba(221, 187, 111, 0.72);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 1100px) {
+    .op-photo {
+        width: 115px;
+        padding: 6px 6px 18px;
+    }
+
+    .op-photo img {
+        height: 110px;
+    }
+}
+
+@media (max-width: 750px) {
+    .op-photo-gallery {
+        display: none;
+    }
+}
+
+.awards-photo-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.awards-photo-gallery.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.awards-photo {
+    position: absolute;
+    width: 145px;
+    margin: 0;
+    padding: 8px 8px 24px;
+    background: #fff8df;
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.awards-photo img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+/* Left side */
+.awards-photo-1 {
+    top: 20%;
+    left: 4%;
+    transform: rotate(-8deg);
+}
+
+.awards-photo-2 {
+    top: 57%;
+    left: 5%;
+    transform: rotate(6deg);
+}
+
+/* Right side */
+.awards-photo-3 {
+    top: 20%;
+    right: 4%;
+    transform: rotate(7deg);
+}
+
+.awards-photo-4 {
+    top: 48%;
+    right: 5%;
+    transform: rotate(-5deg);
+}
+
+.awards-photo-5 {
+    top: 75%;
+    right: 8%;
+    transform: rotate(4deg);
+}
+
+.awards-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 58px;
+    height: 18px;
+    background: rgba(221, 187, 111, 0.72);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 1100px) {
+    .awards-photo {
+        width: 110px;
+        padding: 6px 6px 18px;
+    }
+
+    .awards-photo img {
+        height: 105px;
+    }
+}
+
+@media (max-width: 750px) {
+    .awards-photo-gallery {
+        display: none;
+    }
+}
+
+.extracurricular-photo-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.extracurricular-photo-gallery.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.extracurricular-photo {
+    position: absolute;
+    width: 145px;
+    margin: 0;
+    padding: 8px 8px 24px;
+    background: #fff8df;
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.extracurricular-photo img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.extracurricular-photo-1 {
+    top: 20%;
+    left: 4%;
+    transform: rotate(-8deg);
+}
+
+.extracurricular-photo-2 {
+    top: 57%;
+    left: 5%;
+    transform: rotate(6deg);
+}
+
+.extracurricular-photo-3 {
+    top: 20%;
+    right: 4%;
+    transform: rotate(7deg);
+}
+
+.extracurricular-photo-4 {
+    top: 48%;
+    right: 5%;
+    transform: rotate(-5deg);
+}
+
+.extracurricular-photo-5 {
+    top: 75%;
+    right: 8%;
+    transform: rotate(4deg);
+}
+
+.extracurricular-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 58px;
+    height: 18px;
+    background: rgba(221, 187, 111, 0.72);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 1100px) {
+    .extracurricular-photo {
+        width: 110px;
+        padding: 6px 6px 18px;
+    }
+
+    .extracurricular-photo img {
+        height: 105px;
+    }
+}
+
+@media (max-width: 750px) {
+    .extracurricular-photo-gallery {
+        display: none;
+    }
+}
+
+.competition-photo-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.competition-photo-gallery.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.competition-photo {
+    position: absolute;
+    width: 135px;
+    margin: 0;
+    padding: 8px 8px 24px;
+    background: #fff8df;
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.competition-photo img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+.competition-photo-1 {
+    top: 17%;
+    left: 3%;
+    transform: rotate(-8deg);
+}
+
+.competition-photo-2 {
+    top: 43%;
+    left: 5%;
+    transform: rotate(6deg);
+}
+
+.competition-photo-3 {
+    top: 70%;
+    left: 3%;
+    transform: rotate(-4deg);
+}
+
+.competition-photo-4 {
+    top: 18%;
+    right: 3%;
+    transform: rotate(7deg);
+}
+
+.competition-photo-5 {
+    top: 45%;
+    right: 5%;
+    transform: rotate(-6deg);
+}
+
+.competition-photo-6 {
+    top: 72%;
+    right: 3%;
+    transform: rotate(5deg);
+}
+
+.competition-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 55px;
+    height: 18px;
+    background: rgba(221, 187, 111, 0.72);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 1100px) {
+    .competition-photo {
+        width: 105px;
+        padding: 6px 6px 18px;
+    }
+
+    .competition-photo img {
+        height: 100px;
+    }
+}
+
+@media (max-width: 750px) {
+    .competition-photo-gallery {
+        display: none;
+    }
+}
+
+.wsc-photo-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.wsc-photo-gallery.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.wsc-photo {
+    position: absolute;
+    width: 140px;
+    margin: 0;
+    padding: 8px 8px 24px;
+    background: #fff8df;
+    border: 1px solid rgba(117, 68, 33, 0.3);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+.wsc-photo img {
+    display: block;
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+}
+
+.wsc-photo-1 {
+    top: 18%;
+    left: 3%;
+    transform: rotate(-8deg);
+}
+
+.wsc-photo-2 {
+    top: 45%;
+    left: 5%;
+    transform: rotate(6deg);
+}
+
+.wsc-photo-3 {
+    top: 73%;
+    left: 3%;
+    transform: rotate(-4deg);
+}
+
+.wsc-photo-4 {
+    top: 20%;
+    right: 4%;
+    transform: rotate(7deg);
+}
+
+.wsc-photo-5 {
+    top: 60%;
+    right: 5%;
+    transform: rotate(-6deg);
+}
+
+.wsc-photo::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 55px;
+    height: 18px;
+    background: rgba(221, 187, 111, 0.72);
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+@media (max-width: 1100px) {
+    .wsc-photo {
+        width: 105px;
+        padding: 6px 6px 18px;
+    }
+
+    .wsc-photo img {
+        height: 100px;
+    }
+}
+
+@media (max-width: 750px) {
+    .wsc-photo-gallery {
+        display: none;
+    }
+}
