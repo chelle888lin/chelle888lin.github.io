@@ -4,14 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>About Michelle | Portfolio</title>
     <style>
-        :root {
-            --ink: #3d2418;
-            --gold: #c58b42;
-        }
-
         * {
             box-sizing: border-box;
         }
@@ -25,74 +19,331 @@
         }
 
         body {
-            background: #24140e;
-            color: var(--ink);
+            color: #efffff;
             font-family: Georgia, "Times New Roman", serif;
+            background: #20150f;
         }
-
-        /* =====================================================
-   BACKGROUND SCENERY
-   ===================================================== */
 
         .about-world {
             position: fixed;
             inset: 0;
-            z-index: 0;
-
-            width: 100vw;
-            height: 100vh;
             overflow: hidden;
-
             background:
-                linear-gradient(rgba(37, 19, 10, 0.15),
-                    rgba(37, 19, 10, 0.15)),
-                url("./images/about-scroll-room.webp") center center / cover no-repeat;
-
-            opacity: 0;
-            transform: scale(1.08);
-
-            animation:
-                sceneryReveal 2.4s ease-out 1.8s forwards;
+                linear-gradient(rgba(32, 18, 12, .10), rgba(32, 18, 12, .10)),
+                url("./images/about-scroll-room.webp") center/cover no-repeat;
         }
 
-        .about-world::before {
+        .about-world::after {
             content: "";
             position: absolute;
             inset: 0;
-            z-index: 1;
             pointer-events: none;
-
-            background:
-                radial-gradient(circle at 72% 35%,
-                    rgba(255, 211, 126, 0.28),
-                    transparent 32%),
-                linear-gradient(to bottom,
-                    rgba(24, 12, 7, 0.2),
-                    transparent 30%,
-                    rgba(24, 12, 7, 0.35));
+            background: linear-gradient(90deg, rgba(0, 0, 0, .14), transparent 35%, rgba(0, 0, 0, .12));
         }
 
-        .sunlight {
+        .archer-character {
+            position: fixed;
+            z-index: 4;
+            left: 0;
+            bottom: -2%;
+            width: clamp(290px, 34vw, 560px);
+            pointer-events: none;
+        }
+
+        .archer-image {
+            display: block;
+            width: 100%;
+            image-rendering: pixelated;
+            animation: archerSway 4.8s ease-in-out infinite;
+        }
+
+        .about-hologram {
+            position: fixed;
+            z-index: 5;
+            top: 50%;
+            left: 57%;
+            transform: translate(-50%, -50%);
+            width: min(720px, 57vw);
+            height: min(650px, 78vh);
+            padding: 62px 70px 46px;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(8, 55, 70, .78), rgba(3, 35, 49, .82));
+            backdrop-filter: blur(2px);
+            border: 2px solid rgba(112, 241, 255, .86);
+            clip-path: polygon(4% 0, 96% 0, 100% 7%, 100% 93%, 96% 100%, 4% 100%, 0 93%, 0 7%);
+            box-shadow: 0 0 14px rgba(78, 231, 255, .9), 0 0 46px rgba(78, 231, 255, .38), inset 0 0 30px rgba(78, 231, 255, .14);
+        }
+
+        .about-hologram::before {
+            content: "";
             position: absolute;
-            z-index: 1;
-            top: 5%;
-            right: 15%;
-
-            width: 30rem;
-            height: 30rem;
-
-            border-radius: 50%;
+            inset: 12px;
             pointer-events: none;
-
-            background: rgba(255, 190, 88, 0.15);
-            filter: blur(65px);
-
-            animation: sunlightGlow 5s ease-in-out infinite alternate;
+            border: 1px solid rgba(134, 247, 255, .28);
+            background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(145, 245, 255, .035) 6px 7px);
         }
 
-        /* =====================================================
-   SWAYING CLOTH SCROLL LAYER
-   ===================================================== */
+        .about-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .about-kicker {
+            margin: 0 0 13px;
+            color: #a7f8ff;
+            font-size: .72rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+
+        .about-title {
+            margin: 0;
+            color: #fff;
+            font-size: clamp(2.2rem, 5vw, 4.4rem);
+            line-height: 1;
+            text-shadow: 0 0 9px #32dcec, 0 3px 2px #123944;
+        }
+
+        .about-subtitle {
+            margin: 18px auto 22px;
+            color: #dfffff;
+            font-size: clamp(.95rem, 1.7vw, 1.25rem);
+            font-style: italic;
+            line-height: 1.65;
+            text-shadow: 0 2px 5px #042732;
+        }
+
+        .about-rule {
+            width: 110px;
+            height: 1px;
+            margin: 0 auto 24px;
+            background: #9ff9ff;
+            box-shadow: 0 0 9px #52eaff;
+        }
+
+        .about-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .about-tab {
+            padding: 8px 12px;
+            color: #dfffff;
+            background: rgba(3, 55, 72, .58);
+            border: 1px solid rgba(137, 245, 255, .58);
+            border-radius: 5px;
+            font: inherit;
+            font-size: .76rem;
+            cursor: pointer;
+        }
+
+        .about-tab.active,
+        .about-tab:hover {
+            background: rgba(20, 145, 164, .72);
+            box-shadow: 0 0 10px rgba(82, 234, 255, .65);
+        }
+
+        .about-panel {
+            flex: 1;
+            overflow: auto;
+            padding: 0 12px 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #76eefa transparent;
+        }
+
+        .about-panel h2 {
+            margin: 0 0 16px;
+            color: #bafaff;
+            font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+            text-shadow: 0 0 8px #28d3e7;
+        }
+
+        .about-panel p {
+            max-width: 560px;
+            margin: 0 auto 17px;
+            color: #f2ffff;
+            font-size: clamp(.88rem, 1.45vw, 1.03rem);
+            line-height: 1.7;
+            text-shadow: 0 2px 5px #062934;
+        }
+
+        .about-panel strong {
+            color: #a9f8ff;
+        }
+
+        .about-panel[hidden] {
+            display: none;
+        }
+
+        .game-menu {
+            position: fixed;
+            z-index: 20;
+            top: 24px;
+            right: 28px;
+        }
+
+        .menu-toggle {
+            padding: 12px 20px;
+            color: #fff1cf;
+            background: rgba(54, 28, 14, .9);
+            border: 1px solid rgba(255, 220, 150, .8);
+            border-radius: 999px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .menu-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 180px;
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(48, 25, 13, .96);
+            border: 1px solid rgba(255, 220, 150, .65);
+            border-radius: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: .25s ease;
+        }
+
+        .game-menu.open .menu-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .menu-panel a {
+            padding: 10px 12px;
+            color: #fff0ce;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .menu-panel a:hover {
+            color: #3d2418;
+            background: #f0d99f;
+        }
+
+        @keyframes archerSway {
+
+            0%,
+            100% {
+                transform: rotate(0)
+            }
+
+            50% {
+                transform: rotate(-.35deg) translateY(-3px)
+            }
+        }
+
+        @media (max-width:800px) {
+            .about-hologram {
+                left: 58%;
+                width: 76vw;
+                height: 76vh;
+                padding: 42px 28px 28px;
+            }
+
+            .archer-character {
+                left: -18%;
+                width: 46vw;
+                opacity: .8;
+            }
+        }
+
+        @media (max-width:560px) {
+            .about-hologram {
+                left: 50%;
+                width: 92vw;
+                height: 78vh;
+                padding: 38px 22px 24px;
+            }
+
+            .archer-character {
+                display: none;
+            }
+
+            .game-menu {
+                top: 15px;
+                right: 15px;
+            }
+
+            .about-tab {
+                font-size: .68rem;
+                padding: 7px 8px;
+            }
+        }
+
+        /* About page: wider jade hologram */
+        .about-hologram {
+            left: 35%;
+            width: min(900px, 68vw);
+            height: min(720px, 82vh);
+            background: linear-gradient(180deg,
+                    rgba(17, 76, 72, 0.55),
+                    rgba(7, 52, 52, 0.62));
+            border-color: rgba(127, 245, 213, .88);
+            box-shadow: 0 0 14px rgba(82, 234, 193, .85), 0 0 46px rgba(56, 190, 157, .38), inset 0 0 30px rgba(112, 255, 215, .14);
+        }
+
+        .about-hologram::before {
+            border-color: rgba(157, 255, 220, .30);
+        }
+
+        .about-kicker,
+        .about-panel h2 {
+            color: #a9ffe1;
+            text-shadow: 0 0 8px #36d6ad;
+        }
+
+        .about-title {
+            text-shadow: 0 0 9px #42e0bb, 0 3px 2px #123f3a;
+        }
+
+        .about-rule {
+            background: #a9ffe1;
+            box-shadow: 0 0 9px #52eac2;
+        }
+
+        .about-tab {
+            color: #e2fff5;
+            background: rgba(10, 86, 76, .66);
+            border-color: rgba(142, 255, 218, .62);
+        }
+
+        .about-tab.active,
+        .about-tab:hover {
+            background: rgba(33, 153, 125, .78);
+            box-shadow: 0 0 10px rgba(82, 234, 194, .7);
+        }
+
+        .about-panel strong {
+            color: #a9ffe1;
+        }
+
+        @media (max-width:800px) {
+            .about-hologram {
+                left: 50%;
+                width: 88vw;
+                height: 80vh;
+            }
+        }
+
+        @media (max-width:560px) {
+            .about-hologram {
+                width: 94vw;
+                height: 78vh;
+            }
+        }
 
         .floating-scrolls {
             position: absolute;
@@ -101,798 +352,307 @@
 
             width: 100%;
             height: 100%;
-
             object-fit: cover;
+
             pointer-events: none;
-            user-select: none;
-            image-rendering: pixelated;
+            opacity: 0.9;
 
-            opacity: 0;
-
-            animation:
-                scrollLayerReveal 2s ease-out 1.4s forwards,
-                scrollLayerSway 7s ease-in-out 3.4s infinite alternate;
+            animation: clothSway 8s ease-in-out infinite alternate;
         }
 
-        /* =====================================================
-   OUTER SCROLL AREA
-   ===================================================== */
-
-        .scroll-stage {
-            position: absolute;
-            inset: 0;
+        .about-hologram {
+            position: fixed;
             z-index: 5;
-
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-
-            width: 100%;
-            height: 100vh;
-
-            padding: 4vh 20px 10vh;
-
-            overflow-y: auto;
-            overflow-x: hidden;
-
-            overscroll-behavior: contain;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(150, 98, 45, 0.7) transparent;
         }
 
-        .scroll-stage::-webkit-scrollbar {
-            width: 7px;
-        }
-
-        .scroll-stage::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .scroll-stage::-webkit-scrollbar-thumb {
-            border-radius: 10px;
-            background: rgba(150, 98, 45, 0.7);
-        }
-
-        /* =====================================================
-   DECORATIVE SCROLL IMAGE
-   ===================================================== */
-
-        .scroll-frame {
-            position: relative;
-
-            width: min(760px, 88vw);
-            height: auto;
-            min-height: 125vh;
-
-            flex-shrink: 0;
-
-            opacity: 0;
-            transform: scaleY(0);
-            transform-origin: top center;
-            clip-path: inset(0 0 100% 0);
-
-            animation:
-                scrollUnroll 3s cubic-bezier(0.22, 0.8, 0.25, 1) 2.2s forwards;
-        }
-
-        .scroll-frame-image {
-            display: block;
-
-            width: 100%;
-            height: auto;
-
-            image-rendering: pixelated;
-
-            filter:
-                drop-shadow(0 25px 35px rgba(34, 18, 8, 0.55));
-        }
-
-        /* =====================================================
-   TEXT INSIDE THE WHITE PAPER AREA
-   ===================================================== */
-
-        .scroll-content {
-            position: absolute;
-
-            /*
-    This keeps the text below the decorative
-    patterned top section.
-  */
-            top: 25% !important;
-            left: 19% !important;
-            right: 19% !important;
-            bottom: 20% !important;
-
-            overflow-y: auto;
-            overflow-x: hidden;
-
-            /*
-    Extra space between the paper border
-    and the first line of text.
-  */
-            padding: 3.5rem 1rem 2rem !important;
-
-            text-align: center;
-
-            scrollbar-width: thin;
-            scrollbar-color: rgba(150, 98, 45, 0.7) transparent;
-        }
-
-        .scroll-content::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .scroll-content::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .scroll-content::-webkit-scrollbar-thumb {
-            border-radius: 10px;
-            background: rgba(150, 98, 45, 0.7);
-        }
-
-        .scroll-kicker {
-            margin-bottom: 20px;
-
-            color: #98652e;
-            font-size: 0.8rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            margin: 0 0 22px;
-
-            color: #6c3d20;
-            font-family: "Segoe Script", "Brush Script MT", cursive;
-            font-size: clamp(2.8rem, 7vw, 5.2rem);
-            font-weight: 600;
-            line-height: 1;
-        }
-
-        .intro-line {
-            max-width: 560px;
-            margin: 0 auto 36px;
-
-            color: #7a4b28;
-            font-size: clamp(1rem, 2.4vw, 1.4rem);
-            font-style: italic;
-            line-height: 1.8;
-            text-align: center !important;
-        }
-
-        .about-divider {
-            width: 110px;
-            height: 1px;
-            margin: 0 auto 30px;
-
-            background: var(--gold);
-            box-shadow: 0 0 8px rgba(197, 139, 66, 0.7);
-        }
-
-        .scroll-content h2 {
-            margin: 42px 0 18px;
-
-            color: #754421;
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-            line-height: 1.4;
-        }
-
-        .scroll-content p {
-            max-width: 560px;
-            margin: 0 auto 24px;
-
-            color: #4e3020;
-            font-size: clamp(0.9rem, 1.8vw, 1.08rem);
-            line-height: 1.8;
-            text-align: left;
-        }
-
-        .continued {
-            margin-top: 42px !important;
-
-            color: #754421 !important;
-            font-family: "Segoe Script", "Brush Script MT", cursive;
-            font-size: 1.5rem !important;
-            text-align: center !important;
-        }
-
-        .signature {
-            margin-top: 35px;
-
-            color: #754421;
-            font-family: "Segoe Script", "Brush Script MT", cursive;
-            font-size: 1.8rem;
-            text-align: right;
-        }
-
-        /* =====================================================
-   FLOATING MENU
-   ===================================================== */
-
-        .game-menu {
-            position: fixed !important;
-            z-index: 99999;
-
-            top: 24px;
-            right: 28px;
-
-            font-family: Georgia, "Times New Roman", serif;
-        }
-
-        .menu-toggle {
-            position: relative;
-            z-index: 2;
-
-            padding: 12px 20px;
-
-            border: 1px solid rgba(255, 220, 150, 0.8);
-            border-radius: 999px;
-
-            color: #fff1cf;
-            background: rgba(54, 28, 14, 0.9);
-
-            font: inherit;
-            font-size: 0.95rem;
-            cursor: pointer;
-
-            backdrop-filter: blur(6px);
-
-            box-shadow:
-                0 5px 18px rgba(0, 0, 0, 0.35),
-                inset 0 0 10px rgba(255, 200, 110, 0.1);
-
-            transition:
-                background 0.3s ease,
-                transform 0.3s ease;
-        }
-
-        .menu-toggle:hover {
-            background: rgba(113, 64, 28, 0.95);
-            transform: translateY(-2px);
-        }
-
-        .menu-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-
-            width: 180px;
-            margin-top: 10px;
-            padding: 12px;
-
-            border: 1px solid rgba(255, 220, 150, 0.65);
-            border-radius: 16px;
-
-            background: rgba(48, 25, 13, 0.95);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(8px);
-
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px);
-
-            transition: 0.3s ease;
-        }
-
-        .game-menu.open .menu-panel {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-
-        .menu-panel a {
-            padding: 10px 12px;
-            border-radius: 8px;
-
-            color: #fff0ce;
-            text-decoration: none;
-
-            transition:
-                color 0.25s ease,
-                background 0.25s ease;
-        }
-
-        .menu-panel a:hover {
-            color: #3d2418;
-            background: #f0d99f;
-        }
-
-        .logout-link {
-            margin-top: 8px;
-            padding-top: 12px !important;
-
-            border-top: 1px solid rgba(255, 220, 150, 0.35);
-        }
-
-        /* =====================================================
-   ANIMATIONS
-   ===================================================== */
-
-        @keyframes sceneryReveal {
-            from {
-                opacity: 0;
-                transform: scale(1.08);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes sunlightGlow {
-            from {
-                opacity: 0.55;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1.08);
-            }
-        }
-
-        @keyframes scrollLayerReveal {
-            from {
-                opacity: 0;
-                transform: scale(1.04);
-            }
-
-            to {
-                opacity: 0.92;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes scrollLayerSway {
+        @keyframes clothSway {
             0% {
-                transform: translate3d(-0.5%, 0, 0) rotate(-0.3deg);
+                transform: translateX(-0.4%) rotate(-0.15deg);
             }
 
             50% {
-                transform: translate3d(0.5%, -0.4%, 0) rotate(0.25deg);
+                transform: translateY(-0.3%) rotate(0.2deg);
             }
 
             100% {
-                transform: translate3d(-0.3%, 0.3%, 0) rotate(-0.15deg);
+                transform: translateX(0.4%) rotate(-0.1deg);
             }
         }
 
-        @keyframes scrollUnroll {
-            0% {
-                opacity: 0;
-                transform: scaleY(0);
-                clip-path: inset(0 0 100% 0);
-            }
-
-            15% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 1;
-                transform: scaleY(1);
-                clip-path: inset(0 0 0 0);
-            }
-        }
-
-        @keyframes writingReveal {
-            from {
-                opacity: 0;
-                transform: translateY(22px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* =====================================================
-   MOBILE
-   ===================================================== */
-
-        @media (max-width: 700px) {
-            .scroll-stage {
-                padding: 2vh 10px 8vh;
-            }
-
-            .scroll-frame {
-                width: 94vw;
-                min-height: 125vh;
-            }
-
-            .scroll-content {
-                top: 30% !important;
-                left: 20% !important;
-                right: 20% !important;
-                bottom: 20% !important;
-
-                padding: 2.8rem 0.6rem 1.5rem !important;
-            }
-
-            .scroll-content h2 {
-                font-size: 1rem;
-            }
-
-            .scroll-content p {
-                font-size: 0.82rem;
-                line-height: 1.55;
-            }
-
-            .game-menu {
-                top: 15px;
-                right: 15px;
-            }
-
-            .menu-panel {
-                width: 165px;
-            }
-        }
-
-        /* =====================================================
-   REDUCED MOTION
-   ===================================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .about-world,
-            .floating-scrolls,
-            .scroll-frame,
-            .scroll-content,
-            .sunlight {
-                animation: none;
-                opacity: 1;
-                transform: none;
-                clip-path: none;
-            }
-        }
-
-        /* Keep text away from the bottom scroll border */
-        .scroll-content {
-            bottom: 23% !important;
-            padding-bottom: 3rem !important;
-        }
-
-        @media (max-width: 700px) {
-            .scroll-content {
-                bottom: 13% !important;
-                padding-bottom: 2.5rem !important;
-            }
-        }
-
-        /* =====================================================
-   ANIMATED ARCHER
-   ===================================================== */
-
-        .archer-character {
+        .about-character {
             position: fixed;
-            z-index: 10;
+            z-index: 6;
 
-            left: -6%;
-            right: auto;
-            bottom: -12%;
+            right: 2%;
+            bottom: -2%;
 
-            width: clamp(360px, 38vw, 650px);
+            width: clamp(300px, 32vw, 560px);
 
-            pointer-events: none;
             user-select: none;
         }
 
-        .archer-image {
+        .about-character img {
             display: block;
-
             width: 100%;
             height: auto;
-
             image-rendering: pixelated;
-            transform-origin: 58% 48%;
-
-            animation: drawBow 4.8s ease-in-out infinite;
-        }
-
-        @keyframes drawBow {
-
-            0%,
-            12% {
-                transform: translateX(0) rotate(0deg);
-            }
-
-            35%,
-            55% {
-                transform: translateX(-4px) rotate(-0.4deg);
-            }
-
-            62% {
-                transform: translateX(2px) rotate(0.3deg);
-            }
-
-            68%,
-            100% {
-                transform: translateX(0) rotate(0deg);
-            }
         }
 
         @media (max-width: 800px) {
-            .archer-character {
-                right: -10%;
-                bottom: -5%;
-                width: 68vw;
-            }
-
-            .flying-arrow {
-                top: 26%;
-                left: 38%;
-                width: 45%;
+            .about-character {
+                right: -8%;
+                width: 38vw;
+                opacity: 0.9;
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-
-            .archer-image,
-            .flying-arrow {
-                animation: none;
-            }
-
-            .flying-arrow {
-                opacity: 0;
-            }
-        }
-
-        .scroll-frame {
-            left: 10vw;
-            top: -8vh;
-        }
-
-        .archer-character {
+        .about-character {
             position: fixed;
-            z-index: 10;
-            left: 0;
+            z-index: 6;
+            right: 2%;
             bottom: 0;
-            width: clamp(300px, 34vw, 560px);
-            pointer-events: none;
+            width: clamp(300px, 32vw, 560px);
+            cursor: help;
         }
 
-        .archer-image {
+        .about-character img {
             display: block;
             width: 100%;
             height: auto;
             image-rendering: pixelated;
         }
 
-        .about-world::before {
+        .character-thought {
+            position: absolute;
+            top: -15%;
+            left: 30%;
+
+            width: 220px;
+            padding: 12px 16px;
+
+            color: #effff8;
+            background: rgba(12, 76, 67, 0.92);
+            border: 1px solid #a9ffe1;
+            border-radius: 14px;
+
+            font-size: 0.9rem;
+            line-height: 1.35;
+            text-align: center;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .character-thought::after {
             content: "";
             position: absolute;
-            inset: 0;
-            z-index: 3;
-            pointer-events: none;
+            bottom: -8px;
+            right: 50px;
 
-            background: rgba(255, 244, 218, 0.32);
+            width: 14px;
+            height: 14px;
+
+            background: rgba(12, 76, 67, 0.92);
+            border-right: 1px solid #a9ffe1;
+            border-bottom: 1px solid #a9ffe1;
+
+            transform: rotate(45deg);
         }
 
-        .scroll-stage {
-            z-index: 5;
-        }
-
-        .archer-character {
-            z-index: 10;
-        }
-
-        .game-menu {
-            z-index: 99999;
+        .about-character:hover .character-thought,
+        .about-character.show-thought .character-thought {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
     </style>
 </head>
 
 <body>
-
-    <!-- Floating menu must stay directly under body -->
     <nav class="game-menu">
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
-            ☰ Menu
-        </button>
-
-        <div class="menu-panel" id="menu-panel">
+        <button class="menu-toggle" type="button" aria-expanded="false">☰ Menu</button>
+        <div class="menu-panel">
             <a href="./study.html">Study</a>
             <a href="./about.html">About Me</a>
             <a href="./projects.html">Projects</a>
             <a href="./achievements.html">Achievements</a>
-            <a class="logout-link" href="./index.html">Logout</a>
+            <a href="./index.html">Logout</a>
         </div>
     </nav>
 
     <div class="about-world">
 
-        <div class="sunlight"></div>
-
-        <!-- Floating transparent scrolls -->
         <img class="floating-scrolls" src="./images/about-scroll-layer.png" alt="" aria-hidden="true">
 
-        <!-- New decorative scroll image -->
-        <main class="scroll-stage">
-            <article class="scroll-frame">
+        <div class="about-character" id="aboutCharacter">
+            <img src="./images/michelle-tea-character.png" alt="Michelle sitting with a cup of tea">
 
-                <img class="scroll-frame-image" src="./images/scroll.webp" alt="Decorative hanging scroll">
+            <div class="character-thought" id="characterThought">
+                Hmm...
+            </div>
+        </div>
 
-                <div class="scroll-content">
-                    <div class="scroll-kicker">The Story So Far</div>
+        <div class="about-hologram">
+            <div class="about-content">
+                <h1 class="about-title">Michelle Lin</h1>
+                <p class="about-subtitle">A curious mind ~ An unconventional journey ~ An unfinished story.</p>
+                <div class="about-rule"></div>
 
-                    <h1>Michelle Lin</h1>
-
-                    <p class="intro-line">
-                        A curious mind.<br>
-                        An unconventional journey.<br>
-                        An unfinished story.
-                    </p>
-
-                    <div class="about-divider"></div>
-
-                    <h2>Prologue — A Little About Me</h2>
-
-                    <p>
-                        Every story begins with curiosity.
-                    </p>
-
-                    <p>
-                        I'm Michelle, someone fascinated by how things work, why people think
-                        the way they do, and how ideas can become something meaningful. I find
-                        myself somewhere between technology and creativity, always looking for
-                        something new to understand, build or explore.
-                    </p>
-
-                    <h2>Chapter I — Where It All Began</h2>
-
-                    <p>
-                        My journey began in digital design and development, where I discovered
-                        the joy of turning ideas into something tangible. From building
-                        applications to exploring the possibilities of technology, I learned
-                        that there is always more than one way to solve a problem.
-                    </p>
-
-                    <p>
-                        It was the beginning of a much bigger curiosity.
-                    </p>
-
-                    <h2>Chapter II — The World Beyond the Classroom</h2>
-
-                    <p>
-                        Growing up in Jakarta, Indonesia, I swam competitively before exploring volleyball and archery.
-                        In polytechnic, I joined the Chinese Orchestra and discovered a passion for leadership and
-                        bringing people together.
-                    </p>
-
-                    <p>
-                        I served as President of the School of Infocomm Club, became Vice President of Talent
-                        Development in the inaugural Cross-Polytechnic Girls in Tech EXCO, founded Globalites to
-                        celebrate cultural exchange, and hosted my polytechnic's first Model United Nations.
-                    </p>
-
-                    <p>
-                        My curiosity eventually led me into financial technology, where I began exploring the world of
-                        digital banking.
-                    </p>
-
-                    <p>
-                        Perhaps I've always been someone who enjoys discovering what lies beyond the familiar.
-                    </p>
-
-                    <h2>Chapter III — Still Learning, Still Becoming</h2>
-
-                    <p>
-                        Today, I'm pursuing a Bachelor of Information Technology at NUS, specialising in Business
-                        Analytics, while working at OCBC on Group Wealth platforms across Singapore, Malaysia and Hong
-                        Kong.
-                    </p>
-
-                    <p>
-                        As the youngest member of my team, I've been appointed as cover lead in my team lead's absence,
-                        facilitating stakeholder discussions and leading morning calls for the wider team.
-                    </p>
-
-                    <p>
-                        Balancing work and university has taught me that growth rarely happens in a straight line. Every
-                        new challenge brings another opportunity to learn, adapt and see the world differently.
-                    </p>
-
-                    <p>
-                        Still learning, still becoming, and always moving forward.
-                    </p>
-
-                    <h2>Chapter IV — The Pages Yet to Be Written</h2>
-
-                    <p>
-                        There is still so much I want to discover.
-                    </p>
-
-                    <p>
-                        New places, unfamiliar ideas, meaningful work and opportunities to make
-                        a difference. I hope to keep building things that matter, learning from
-                        people along the way, and finding new ways to turn curiosity into
-                        possibility.
-                    </p>
-
-                    <p>
-                        After all, this is only the beginning.
-                    </p>
-
-                    <p class="continued">
-                        To be continued...
-                    </p>
-
-                    <div class="signature">
-                        Michelle
-                    </div>
+                <div class="about-tabs" role="tablist">
+                    <button class="about-tab active" data-panel="story" type="button">Story So Far</button>
+                    <button class="about-tab" data-panel="journey" type="button">Journey</button>
+                    <button class="about-tab" data-panel="now" type="button">Today</button>
+                    <button class="about-tab" data-panel="future" type="button">Next Chapter</button>
                 </div>
 
-            </article>
-        </main>
+                <section class="about-panel" id="story">
+                    <h2>Prologue — A Little About Me</h2>
+                    <p>Every story begins with curiosity.</p>
+                    <p>I'm Michelle, someone fascinated by how things work, why people think the way they do, and how
+                        ideas can become something meaningful. I find myself somewhere between technology and
+                        creativity, always looking for something new to understand, build or explore.</p>
+                </section>
+                <section class="about-panel" id="journey" hidden>
+                    <h2>Chapter I — Where It All Began</h2>
+                    <p>My journey began in digital design and development, where I discovered the joy of turning ideas
+                        into something tangible. From building applications to exploring technology, I learned that
+                        there is always more than one way to solve a problem.</p>
+                    <p>Growing up in Jakarta, I swam competitively before exploring volleyball and archery. In
+                        polytechnic, I joined the Chinese Orchestra and discovered a passion for leadership and bringing
+                        people together.</p>
+                    <p>My curiosity eventually led me into financial technology and digital banking.</p>
+                </section>
+                <section class="about-panel" id="now" hidden>
+                    <h2>Chapter II — Still Learning, Still Becoming</h2>
+                    <p>Today, I'm pursuing a Bachelor of Information Technology at NUS, specialising in Business
+                        Analytics, while working at OCBC on Group Wealth platforms across Singapore, Malaysia and Hong
+                        Kong.</p>
+                    <p>As the youngest member of my team, I've been appointed as cover lead in my team lead's absence,
+                        facilitating stakeholder discussions and leading morning calls for the wider team.</p>
+                    <p>Balancing work and university has taught me that growth rarely happens in a straight line.</p>
+                </section>
+                <section class="about-panel" id="future" hidden>
+                    <h2>Chapter III — The Pages Yet to Be Written</h2>
+                    <p>There is still so much I want to discover: new places, unfamiliar ideas, meaningful work and
+                        opportunities to make a difference.</p>
+                    <p>I hope to keep building things that matter, learning from people along the way, and finding new
+                        ways to turn curiosity into possibility.</p>
+                    <p><em>After all, this is only the beginning.</em></p>
+                </section>
+            </div>
+        </div>
 
-    </div>
-
-    <!-- Animated archer -->
-    <div class="archer-character">
-        <img class="archer-image" src="./images/michelle-archer.png" alt="Michelle drawing a bow">
     </div>
 
     <audio id="backgroundMusic" loop preload="auto">
         <source src="./audio/HongJue-TGCF.mp3" type="audio/mpeg">
     </audio>
-
     <script>
-        const backgroundMusic =
-            document.querySelector("#backgroundMusic");
-
-        if (backgroundMusic) {
-            backgroundMusic.volume = 0.28;
-
-            backgroundMusic.play().catch(() => {
-                const startMusic = () => {
-                    backgroundMusic.play().catch(() => { });
-                };
-
-                document.addEventListener("click", startMusic, {
-                    once: true
-                });
-
-                document.addEventListener("keydown", startMusic, {
-                    once: true
-                });
-            });
-        }
-
-        const gameMenu =
-            document.querySelector(".game-menu");
-
-        const menuToggle =
-            document.querySelector(".menu-toggle");
-
-        menuToggle.addEventListener("click", () => {
-            const isOpen =
-                gameMenu.classList.toggle("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
+        const menu = document.querySelector('.game-menu');
+        const menuButton = document.querySelector('.menu-toggle');
+        menuButton.addEventListener('click', () => {
+            const open = menu.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', String(open));
         });
-
-        document.addEventListener("click", (event) => {
-            if (!gameMenu.contains(event.target)) {
-                gameMenu.classList.remove("open");
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+        document.addEventListener('click', event => {
+            if (!menu.contains(event.target)) {
+                menu.classList.remove('open');
+                menuButton.setAttribute('aria-expanded', 'false');
             }
         });
+
+        document.querySelectorAll('.about-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.about-tab').forEach(item => item.classList.remove('active'));
+                document.querySelectorAll('.about-panel').forEach(panel => panel.hidden = true);
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.panel).hidden = false;
+            });
+        });
+
+        const music = document.querySelector('#backgroundMusic');
+        if (music) {
+            music.volume = .28;
+            music.play().catch(() => document.addEventListener('click', () => music.play().catch(() => { }), { once: true }));
+        }
+
+        const aboutCharacter = document.querySelector("#aboutCharacter");
+        const characterThought = document.querySelector("#characterThought");
+
+
+        const thoughts = [
+            "I want to eat mala today.",
+            "Should I get bubble tea?",
+            "I wonder what's in the fridge.",
+            "I need a holiday. Immediately.",
+            "What if I just buy the dress?",
+            "I should probably be studying.",
+            "Is it too early to think about dinner?",
+            "I miss eating hotpot.",
+            "Maybe I should go for a swim later.",
+            "Why am I hungry again?",
+            "I could really go for some fries.",
+            "Just one more episode.",
+            "I should save money. Anyway...",
+            "I wonder where I should travel next.",
+            "Can I make this in the air fryer?",
+            "I need to romanticise my life a little.",
+            "Wait, what was I doing?",
+            "I want something sweet.",
+            "Maybe I should rearrange my room.",
+            "Is there a cafe nearby?",
+            "Okay, back to being productive.",
+            "Should I get matcha or coffee?",
+            "I miss my mum.",
+            "I need new clothes.",
+            "Why is everything so expensive?",
+            "What should I eat tomorrow?",
+            "I should really go to bed early.",
+            "I wonder if I can make tiramisu.",
+            "I want to go somewhere with pretty scenery.",
+            "This would make a cute Instagram post.",
+            "Maybe I should learn something new.",
+            "I wonder if there's a sale.",
+            "I need to start planning my next trip.",
+            "One more episode won't hurt.",
+            "I could eat pasta right now.",
+            "Maybe I should buy flowers.",
+            "I have too many things on my wishlist.",
+            "Why do I suddenly want to bake?",
+            "I wonder what everyone is doing.",
+            "I should probably drink more water.",
+            "A little treat never hurt anyone.",
+            "What if I moved somewhere new?",
+            "I need a new playlist.",
+            "I miss Hong Kong.",
+            "Anyway, what's for lunch?"
+        ];
+
+
+        let thoughtIndex = 0;
+        let thoughtTimer;
+
+        function showNextThought() {
+            characterThought.textContent = thoughts[thoughtIndex];
+            thoughtIndex = (thoughtIndex + 1) % thoughts.length;
+
+            aboutCharacter.classList.add("show-thought");
+
+            clearTimeout(thoughtTimer);
+            thoughtTimer = setTimeout(() => {
+                aboutCharacter.classList.remove("show-thought");
+            }, 3500);
+        }
+
+        aboutCharacter.addEventListener("mouseenter", showNextThought);
+
+        aboutCharacter.addEventListener("click", () => {
+            showNextThought();
+        });
+
     </script>
-
-</body>
-
-</html>
-
 </body>
 
 </html>

@@ -1,137 +1,898 @@
-1. Get That Bag — Personal Finance Application
-Category: Software Development / Financial Technology
-Institution: National University of Singapore
-Year: 2026
-Role: Developer
+<!DOCTYPE html>
+<html lang="en">
 
-Project Overview
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-Get That Bag is a personal finance management application designed to help users organise and monitor their finances through expense tracking, budget management and financial monitoring. The application aims to simplify personal financial management through a centralised dashboard and structured financial records.
+    <title>About Michelle | Portfolio</title>
+    <style>
+        :root {
+            --ink: #3d2418;
+            --gold: #c58b42;
+        }
 
-Key Features
-- User authentication, including login and registration.
-- Dashboard displaying financial information.
-- Expense recording and management.
-- Dynamic expense categories.
-- Budget creation and monitoring.
-- Bill management.
-- Navigation between application modules.
-Technologies & Tools
-- HTML – Structuring application pages.
-- CSS – Styling and interface design.
-- Git – Version control.
-- GitHub – Source code management and collaboration.
-Key Takeaways
+        * {
+            box-sizing: border-box;
+        }
 
-Developed practical experience in application development, interface design, financial workflow modelling, data organisation and version control.
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
 
-2. Smart Campus Navigation — Indoor Navigation Application
-Category: Mobile Application Development / Augmented Reality
-Institution: Republic Polytechnic
-Competition: Lee Hsien Loong Smart Nation Competition
-Role: Project Developer
+        body {
+            background: #24140e;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+        }
 
-Project Overview
+        /* =====================================================
+   BACKGROUND SCENERY
+   ===================================================== */
 
-An indoor navigation application developed to help users navigate indoor environments through QR-code-based positioning and augmented reality technology. The project explored how mobile technology and AR could improve wayfinding in environments where conventional GPS navigation may be less effective.
+        .about-world {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
 
-Key Features
-- QR-code scanning for indoor location identification.
-- Indoor navigation and wayfinding.
-- Augmented reality elements to support navigation.
-- Integration of digital navigation with physical surroundings.
-- Mobile application development.
-Technologies & Tools
-- Android Studio – Android application development.
-- Unity – Augmented reality development.
-- QR Codes – Indoor location identification.
-- Java / Kotlin – Android programming (confirm the language used).
-- C# – Unity scripting (confirm the language used).
-Key Takeaways
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
 
-Gained experience in mobile application development, augmented reality integration, technical problem-solving and applying emerging technologies to real-world navigation challenges.
+            background:
+                linear-gradient(rgba(37, 19, 10, 0.15),
+                    rgba(37, 19, 10, 0.15)),
+                url("./images/about-scroll-room.webp") center center / cover no-repeat;
 
-3. QA Downtime Dashboard — Process Improvement
-Category: Data Analytics / Process Automation
-Organisation: OCBC
-Role: Dashboard Development
+            opacity: 0;
+            transform: scale(1.08);
 
-Project Overview
+            animation:
+                sceneryReveal 2.4s ease-out 1.8s forwards;
+        }
 
-An internal process-improvement initiative involving the development of an Excel-based dashboard to organise and monitor QA downtime information. The dashboard was designed to improve the accessibility of operational information and support more structured downtime tracking.
+        .about-world::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
 
-Key Features
-- Excel-based data organisation.
-- Automated processes using VBA.
-- Dashboard development and data presentation.
-- Structured downtime tracking.
-- Visual representation of operational information.
-Technologies & Tools
-- Microsoft Excel – Data management and dashboard development.
-- VBA – Automating spreadsheet processes.
-- Excel Formulas – Data processing and calculations.
-- Excel Charts – Visual representation of operational information.
-Key Takeaways
+            background:
+                radial-gradient(circle at 72% 35%,
+                    rgba(255, 211, 126, 0.28),
+                    transparent 32%),
+                linear-gradient(to bottom,
+                    rgba(24, 12, 7, 0.2),
+                    transparent 30%,
+                    rgba(24, 12, 7, 0.35));
+        }
 
-Developed experience in process automation, operational data management and dashboard development. Applied analytical thinking to identify opportunities for improving existing workflows and presenting information more effectively.
+        .sunlight {
+            position: absolute;
+            z-index: 1;
+            top: 5%;
+            right: 15%;
 
-4. Database Design & Management
-Category: Database Management / Data Modelling
-Institution: Republic Polytechnic
-Module: Database Systems
-Achievement: Distinction
-Role: Student Developer
+            width: 30rem;
+            height: 30rem;
 
-Project Overview
+            border-radius: 50%;
+            pointer-events: none;
 
-An academic database project focused on database design, data organisation and database management using relational and NoSQL database concepts. The project explored how structured data can be modelled, stored and retrieved to support application requirements.
+            background: rgba(255, 190, 88, 0.15);
+            filter: blur(65px);
 
-Key Features
-- Entity Relationship Diagram (ERD) development.
-- Database structure and relationship modelling.
-- SQL queries for data retrieval and manipulation.
-- MongoDB database exploration.
-- Understanding relational and document-based data structures.
-Technologies & Tools
-- SQL – Querying and managing relational databases.
-- MongoDB – NoSQL database management.
-- ERD – Database modelling and visualisation.
-- Database Design – Structuring data and relationships.
-Key Takeaways
+            animation: sunlightGlow 5s ease-in-out infinite alternate;
+        }
 
-Developed a strong foundation in database management, data modelling and query development. Gained practical experience in organising structured data and understanding different database architectures.
+        /* =====================================================
+   SWAYING CLOTH SCROLL LAYER
+   ===================================================== */
 
-5. AI-Powered ESG Report — Hackathon Project
-Category: Artificial Intelligence / Business Innovation
-Competition: NCS × Girls in Tech Hackathon
-Achievement: Runner-up
-Role: Team Contributor
+        .floating-scrolls {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
 
-Project Overview
+            width: 100%;
+            height: 100%;
 
-A hackathon project exploring the application of artificial intelligence in Environmental, Social and Governance (ESG) reporting. The project focused on leveraging technology to support sustainability-related reporting and information analysis.
+            object-fit: cover;
+            pointer-events: none;
+            user-select: none;
+            image-rendering: pixelated;
 
-Project Highlights
-- Identified challenges associated with ESG reporting.
-- Explored AI-driven approaches to sustainability reporting.
-- Collaborated on solution development.
-- Presented the proposed solution during the hackathon.
-Technologies & Tools
+            opacity: 0;
 
-To be updated based on the actual programming languages, AI models, platforms and tools used.
+            animation:
+                scrollLayerReveal 2s ease-out 1.4s forwards,
+                scrollLayerSway 7s ease-in-out 3.4s infinite alternate;
+        }
 
-Key Takeaways
+        /* =====================================================
+   OUTER SCROLL AREA
+   ===================================================== */
 
-Strengthened experience in collaborative problem-solving, technology-driven innovation and developing solutions to business challenges. Gained exposure to the intersection of artificial intelligence, sustainability and business applications.
+        .scroll-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
 
-Recommended project card metadata
-You can use this consistent format for every project:
-Field	Description
-Project Title	Name of the project
-Category	Development, Analytics, Innovation, etc.
-Year	Year completed
-Organisation	NUS, RP, OCBC, etc.
-Role	Your actual contribution
-Technologies	Languages, frameworks and tools
-Status	Completed / In Progress
-Links	GitHub, demonstration or case study
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            width: 100%;
+            height: 100vh;
+
+            padding: 4vh 20px 10vh;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(150, 98, 45, 0.7) transparent;
+        }
+
+        .scroll-stage::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        .scroll-stage::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scroll-stage::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: rgba(150, 98, 45, 0.7);
+        }
+
+        /* =====================================================
+   DECORATIVE SCROLL IMAGE
+   ===================================================== */
+
+        .scroll-frame {
+            position: relative;
+
+            width: min(760px, 88vw);
+            height: auto;
+            min-height: 125vh;
+
+            flex-shrink: 0;
+
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: top center;
+            clip-path: inset(0 0 100% 0);
+
+            animation:
+                scrollUnroll 3s cubic-bezier(0.22, 0.8, 0.25, 1) 2.2s forwards;
+        }
+
+        .scroll-frame-image {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            image-rendering: pixelated;
+
+            filter:
+                drop-shadow(0 25px 35px rgba(34, 18, 8, 0.55));
+        }
+
+        /* =====================================================
+   TEXT INSIDE THE WHITE PAPER AREA
+   ===================================================== */
+
+        .scroll-content {
+            position: absolute;
+
+            /*
+    This keeps the text below the decorative
+    patterned top section.
+  */
+            top: 25% !important;
+            left: 19% !important;
+            right: 19% !important;
+            bottom: 20% !important;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            /*
+    Extra space between the paper border
+    and the first line of text.
+  */
+            padding: 3.5rem 1rem 2rem !important;
+
+            text-align: center;
+
+            scrollbar-width: thin;
+            scrollbar-color: rgba(150, 98, 45, 0.7) transparent;
+        }
+
+        .scroll-content::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .scroll-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .scroll-content::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: rgba(150, 98, 45, 0.7);
+        }
+
+        .scroll-kicker {
+            margin-bottom: 20px;
+
+            color: #98652e;
+            font-size: 0.8rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 22px;
+
+            color: #6c3d20;
+            font-family: "Segoe Script", "Brush Script MT", cursive;
+            font-size: clamp(2.8rem, 7vw, 5.2rem);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .intro-line {
+            max-width: 560px;
+            margin: 0 auto 36px;
+
+            color: #7a4b28;
+            font-size: clamp(1rem, 2.4vw, 1.4rem);
+            font-style: italic;
+            line-height: 1.8;
+            text-align: center !important;
+        }
+
+        .about-divider {
+            width: 110px;
+            height: 1px;
+            margin: 0 auto 30px;
+
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(197, 139, 66, 0.7);
+        }
+
+        .scroll-content h2 {
+            margin: 42px 0 18px;
+
+            color: #754421;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+            line-height: 1.4;
+        }
+
+        .scroll-content p {
+            max-width: 560px;
+            margin: 0 auto 24px;
+
+            color: #4e3020;
+            font-size: clamp(0.9rem, 1.8vw, 1.08rem);
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .continued {
+            margin-top: 42px !important;
+
+            color: #754421 !important;
+            font-family: "Segoe Script", "Brush Script MT", cursive;
+            font-size: 1.5rem !important;
+            text-align: center !important;
+        }
+
+        .signature {
+            margin-top: 35px;
+
+            color: #754421;
+            font-family: "Segoe Script", "Brush Script MT", cursive;
+            font-size: 1.8rem;
+            text-align: right;
+        }
+
+        /* =====================================================
+   FLOATING MENU
+   ===================================================== */
+
+        .game-menu {
+            position: fixed !important;
+            z-index: 99999;
+
+            top: 24px;
+            right: 28px;
+
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .menu-toggle {
+            position: relative;
+            z-index: 2;
+
+            padding: 12px 20px;
+
+            border: 1px solid rgba(255, 220, 150, 0.8);
+            border-radius: 999px;
+
+            color: #fff1cf;
+            background: rgba(54, 28, 14, 0.9);
+
+            font: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+
+            backdrop-filter: blur(6px);
+
+            box-shadow:
+                0 5px 18px rgba(0, 0, 0, 0.35),
+                inset 0 0 10px rgba(255, 200, 110, 0.1);
+
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(113, 64, 28, 0.95);
+            transform: translateY(-2px);
+        }
+
+        .menu-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            width: 180px;
+            margin-top: 10px;
+            padding: 12px;
+
+            border: 1px solid rgba(255, 220, 150, 0.65);
+            border-radius: 16px;
+
+            background: rgba(48, 25, 13, 0.95);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+
+            transition: 0.3s ease;
+        }
+
+        .game-menu.open .menu-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-panel a {
+            padding: 10px 12px;
+            border-radius: 8px;
+
+            color: #fff0ce;
+            text-decoration: none;
+
+            transition:
+                color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .menu-panel a:hover {
+            color: #3d2418;
+            background: #f0d99f;
+        }
+
+        .logout-link {
+            margin-top: 8px;
+            padding-top: 12px !important;
+
+            border-top: 1px solid rgba(255, 220, 150, 0.35);
+        }
+
+        /* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+        @keyframes sceneryReveal {
+            from {
+                opacity: 0;
+                transform: scale(1.08);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes sunlightGlow {
+            from {
+                opacity: 0.55;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes scrollLayerReveal {
+            from {
+                opacity: 0;
+                transform: scale(1.04);
+            }
+
+            to {
+                opacity: 0.92;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes scrollLayerSway {
+            0% {
+                transform: translate3d(-0.5%, 0, 0) rotate(-0.3deg);
+            }
+
+            50% {
+                transform: translate3d(0.5%, -0.4%, 0) rotate(0.25deg);
+            }
+
+            100% {
+                transform: translate3d(-0.3%, 0.3%, 0) rotate(-0.15deg);
+            }
+        }
+
+        @keyframes scrollUnroll {
+            0% {
+                opacity: 0;
+                transform: scaleY(0);
+                clip-path: inset(0 0 100% 0);
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 1;
+                transform: scaleY(1);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        @keyframes writingReveal {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================================
+   MOBILE
+   ===================================================== */
+
+        @media (max-width: 700px) {
+            .scroll-stage {
+                padding: 2vh 10px 8vh;
+            }
+
+            .scroll-frame {
+                width: 94vw;
+                min-height: 125vh;
+            }
+
+            .scroll-content {
+                top: 30% !important;
+                left: 20% !important;
+                right: 20% !important;
+                bottom: 20% !important;
+
+                padding: 2.8rem 0.6rem 1.5rem !important;
+            }
+
+            .scroll-content h2 {
+                font-size: 1rem;
+            }
+
+            .scroll-content p {
+                font-size: 0.82rem;
+                line-height: 1.55;
+            }
+
+            .game-menu {
+                top: 15px;
+                right: 15px;
+            }
+
+            .menu-panel {
+                width: 165px;
+            }
+        }
+
+        /* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .about-world,
+            .floating-scrolls,
+            .scroll-frame,
+            .scroll-content,
+            .sunlight {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                clip-path: none;
+            }
+        }
+
+        /* Keep text away from the bottom scroll border */
+        .scroll-content {
+            bottom: 23% !important;
+            padding-bottom: 3rem !important;
+        }
+
+        @media (max-width: 700px) {
+            .scroll-content {
+                bottom: 13% !important;
+                padding-bottom: 2.5rem !important;
+            }
+        }
+
+        /* =====================================================
+   ANIMATED ARCHER
+   ===================================================== */
+
+        .archer-character {
+            position: fixed;
+            z-index: 10;
+
+            left: -6%;
+            right: auto;
+            bottom: -12%;
+
+            width: clamp(360px, 38vw, 650px);
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .archer-image {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            image-rendering: pixelated;
+            transform-origin: 58% 48%;
+
+            animation: drawBow 4.8s ease-in-out infinite;
+        }
+
+        @keyframes drawBow {
+
+            0%,
+            12% {
+                transform: translateX(0) rotate(0deg);
+            }
+
+            35%,
+            55% {
+                transform: translateX(-4px) rotate(-0.4deg);
+            }
+
+            62% {
+                transform: translateX(2px) rotate(0.3deg);
+            }
+
+            68%,
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .archer-character {
+                right: -10%;
+                bottom: -5%;
+                width: 68vw;
+            }
+
+            .flying-arrow {
+                top: 26%;
+                left: 38%;
+                width: 45%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .archer-image,
+            .flying-arrow {
+                animation: none;
+            }
+
+            .flying-arrow {
+                opacity: 0;
+            }
+        }
+
+        .scroll-frame {
+            left: 10vw;
+            top: -8vh;
+        }
+
+        .archer-character {
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            bottom: 0;
+            width: clamp(300px, 34vw, 560px);
+            pointer-events: none;
+        }
+
+        .archer-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        .about-world::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+
+            background: rgba(255, 244, 218, 0.32);
+        }
+
+        .scroll-stage {
+            z-index: 5;
+        }
+
+        .archer-character {
+            z-index: 10;
+        }
+
+        .game-menu {
+            z-index: 99999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating menu must stay directly under body -->
+    <nav class="game-menu">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+            ☰ Menu
+        </button>
+
+        <div class="menu-panel" id="menu-panel">
+            <a href="./study.html">Study</a>
+            <a href="./about.html">About Me</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./achievements.html">Achievements</a>
+            <a class="logout-link" href="./index.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="about-world">
+
+        <div class="sunlight"></div>
+
+        <!-- Floating transparent scrolls -->
+        <img class="floating-scrolls" src="./images/about-scroll-layer.png" alt="" aria-hidden="true">
+
+        <!-- New decorative scroll image -->
+        <main class="scroll-stage">
+            <article class="scroll-frame">
+
+                <img class="scroll-frame-image" src="./images/scroll.webp" alt="Decorative hanging scroll">
+
+                <div class="scroll-content">
+                    <div class="scroll-kicker">The Story So Far</div>
+
+                    <h1>Michelle Lin</h1>
+
+                    <p class="intro-line">
+                        A curious mind.<br>
+                        An unconventional journey.<br>
+                        An unfinished story.
+                    </p>
+
+                    <div class="about-divider"></div>
+
+                    <h2>Prologue — A Little About Me</h2>
+
+                    <p>
+                        Every story begins with curiosity.
+                    </p>
+
+                    <p>
+                        I'm Michelle, someone fascinated by how things work, why people think
+                        the way they do, and how ideas can become something meaningful. I find
+                        myself somewhere between technology and creativity, always looking for
+                        something new to understand, build or explore.
+                    </p>
+
+                    <h2>Chapter I — Where It All Began</h2>
+
+                    <p>
+                        My journey began in digital design and development, where I discovered
+                        the joy of turning ideas into something tangible. From building
+                        applications to exploring the possibilities of technology, I learned
+                        that there is always more than one way to solve a problem.
+                    </p>
+
+                    <p>
+                        It was the beginning of a much bigger curiosity.
+                    </p>
+
+                    <h2>Chapter II — The World Beyond the Classroom</h2>
+
+                    <p>
+                        Growing up in Jakarta, Indonesia, I swam competitively before exploring volleyball and archery.
+                        In polytechnic, I joined the Chinese Orchestra and discovered a passion for leadership and
+                        bringing people together.
+                    </p>
+
+                    <p>
+                        I served as President of the School of Infocomm Club, became Vice President of Talent
+                        Development in the inaugural Cross-Polytechnic Girls in Tech EXCO, founded Globalites to
+                        celebrate cultural exchange, and hosted my polytechnic's first Model United Nations.
+                    </p>
+
+                    <p>
+                        My curiosity eventually led me into financial technology, where I began exploring the world of
+                        digital banking.
+                    </p>
+
+                    <p>
+                        Perhaps I've always been someone who enjoys discovering what lies beyond the familiar.
+                    </p>
+
+                    <h2>Chapter III — Still Learning, Still Becoming</h2>
+
+                    <p>
+                        Today, I'm pursuing a Bachelor of Information Technology at NUS, specialising in Business
+                        Analytics, while working at OCBC on Group Wealth platforms across Singapore, Malaysia and Hong
+                        Kong.
+                    </p>
+
+                    <p>
+                        As the youngest member of my team, I've been appointed as cover lead in my team lead's absence,
+                        facilitating stakeholder discussions and leading morning calls for the wider team.
+                    </p>
+
+                    <p>
+                        Balancing work and university has taught me that growth rarely happens in a straight line. Every
+                        new challenge brings another opportunity to learn, adapt and see the world differently.
+                    </p>
+
+                    <p>
+                        Still learning, still becoming, and always moving forward.
+                    </p>
+
+                    <h2>Chapter IV — The Pages Yet to Be Written</h2>
+
+                    <p>
+                        There is still so much I want to discover.
+                    </p>
+
+                    <p>
+                        New places, unfamiliar ideas, meaningful work and opportunities to make
+                        a difference. I hope to keep building things that matter, learning from
+                        people along the way, and finding new ways to turn curiosity into
+                        possibility.
+                    </p>
+
+                    <p>
+                        After all, this is only the beginning.
+                    </p>
+
+                    <p class="continued">
+                        To be continued...
+                    </p>
+
+                    <div class="signature">
+                        Michelle
+                    </div>
+                </div>
+
+            </article>
+        </main>
+
+    </div>
+
+    <!-- Animated archer -->
+    <div class="archer-character">
+        <img class="archer-image" src="./images/michelle-archer.png" alt="Michelle drawing a bow">
+    </div>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./audio/HongJue-TGCF.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const backgroundMusic =
+            document.querySelector("#backgroundMusic");
+
+        if (backgroundMusic) {
+            backgroundMusic.volume = 0.28;
+
+            backgroundMusic.play().catch(() => {
+                const startMusic = () => {
+                    backgroundMusic.play().catch(() => { });
+                };
+
+                document.addEventListener("click", startMusic, {
+                    once: true
+                });
+
+                document.addEventListener("keydown", startMusic, {
+                    once: true
+                });
+            });
+        }
+
+        const gameMenu =
+            document.querySelector(".game-menu");
+
+        const menuToggle =
+            document.querySelector(".menu-toggle");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen =
+                gameMenu.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!gameMenu.contains(event.target)) {
+                gameMenu.classList.remove("open");
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+
+</body>
+
+</html>
