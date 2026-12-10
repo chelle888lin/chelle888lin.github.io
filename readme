@@ -1,34 +1,137 @@
-Page 1 — Leadership & Student Life
-- President, School of Infocomm Club, Republic Polytechnic — AY 2022
-- Vice President, Girls in Tech Cross-Polytechnic Interest Group — Talent Development Pillar, AY 2022
-- Co-founder and Vice President, The Globalites Interest Group — Head of Public Affairs, AY 2022
-- Peer Support Leader, Republic Polytechnic — AY 2021
-- Student Council Member, SIS PIK — AY 2016/17
-- Director of Capacity Building, Eldercare Cluster, Youth Corps Singapore — AY 2021
-Page 2 — Representation & Community
-- Represented Republic Polytechnic at cross-polytechnic and IHL events, including PolyForum
-- Represented Republic Polytechnic at the IHL Roundtable for IT by CYS
-- Service Learning M.A.D. Award — Republic Polytechnic, AY 2022
-- MAPS Journey Gold — Republic Polytechnic School of Infocomm
-- Republic Polytechnic Scholarship — AY 2022
-- Principal Award — SIS PIK, AY 2015
-Page 3 — Awards & Competitions
-- Runner-up, Girls in Tech × NCS Hackathon — AY 2022
-- Top 10, Lee Hsien Loong Interactive Digital Media Smart Nation Award — AY 2022
-- Director’s Roll of Honour — Republic Polytechnic School of Infocomm, AY 2021 Semester 1
-- Participant, PolyFinTech100 API Hackathon — 2023
-- Participant, SplashAwards — 2023
-- Participant, Empowering Girls in Tech Hackathon — 2022
-Page 4 — Global Experiences
-- Harvard Model Congress Asia — Hong Kong University, AY 2018
-- World Scholar’s Cup Tournament of Champions — Yale University, AY 2017 qualifier
-- World Scholar’s Cup Global Round — Hanoi, Vietnam, AY 2017:
-  - 83rd Place — Writing Champions
-  - 50th Place — Writing Team
-  - Honor Medal — Challenge Special Area
-  - Top 35% — Literature
-  - Honor Medal — Top Debate Team
-  - Top 40% — Social Studies
-- World Scholar’s Cup Regional Round — Jakarta, Indonesia, AY 2016:
-  - Da Vinci Award
-- HSK Level 6 — Hanban, AY 2015
+1. Get That Bag — Personal Finance Application
+Category: Software Development / Financial Technology
+Institution: National University of Singapore
+Year: 2026
+Role: Developer
+
+Project Overview
+
+Get That Bag is a personal finance management application designed to help users organise and monitor their finances through expense tracking, budget management and financial monitoring. The application aims to simplify personal financial management through a centralised dashboard and structured financial records.
+
+Key Features
+- User authentication, including login and registration.
+- Dashboard displaying financial information.
+- Expense recording and management.
+- Dynamic expense categories.
+- Budget creation and monitoring.
+- Bill management.
+- Navigation between application modules.
+Technologies & Tools
+- HTML – Structuring application pages.
+- CSS – Styling and interface design.
+- Git – Version control.
+- GitHub – Source code management and collaboration.
+Key Takeaways
+
+Developed practical experience in application development, interface design, financial workflow modelling, data organisation and version control.
+
+2. Smart Campus Navigation — Indoor Navigation Application
+Category: Mobile Application Development / Augmented Reality
+Institution: Republic Polytechnic
+Competition: Lee Hsien Loong Smart Nation Competition
+Role: Project Developer
+
+Project Overview
+
+An indoor navigation application developed to help users navigate indoor environments through QR-code-based positioning and augmented reality technology. The project explored how mobile technology and AR could improve wayfinding in environments where conventional GPS navigation may be less effective.
+
+Key Features
+- QR-code scanning for indoor location identification.
+- Indoor navigation and wayfinding.
+- Augmented reality elements to support navigation.
+- Integration of digital navigation with physical surroundings.
+- Mobile application development.
+Technologies & Tools
+- Android Studio – Android application development.
+- Unity – Augmented reality development.
+- QR Codes – Indoor location identification.
+- Java / Kotlin – Android programming (confirm the language used).
+- C# – Unity scripting (confirm the language used).
+Key Takeaways
+
+Gained experience in mobile application development, augmented reality integration, technical problem-solving and applying emerging technologies to real-world navigation challenges.
+
+3. QA Downtime Dashboard — Process Improvement
+Category: Data Analytics / Process Automation
+Organisation: OCBC
+Role: Dashboard Development
+
+Project Overview
+
+An internal process-improvement initiative involving the development of an Excel-based dashboard to organise and monitor QA downtime information. The dashboard was designed to improve the accessibility of operational information and support more structured downtime tracking.
+
+Key Features
+- Excel-based data organisation.
+- Automated processes using VBA.
+- Dashboard development and data presentation.
+- Structured downtime tracking.
+- Visual representation of operational information.
+Technologies & Tools
+- Microsoft Excel – Data management and dashboard development.
+- VBA – Automating spreadsheet processes.
+- Excel Formulas – Data processing and calculations.
+- Excel Charts – Visual representation of operational information.
+Key Takeaways
+
+Developed experience in process automation, operational data management and dashboard development. Applied analytical thinking to identify opportunities for improving existing workflows and presenting information more effectively.
+
+4. Database Design & Management
+Category: Database Management / Data Modelling
+Institution: Republic Polytechnic
+Module: Database Systems
+Achievement: Distinction
+Role: Student Developer
+
+Project Overview
+
+An academic database project focused on database design, data organisation and database management using relational and NoSQL database concepts. The project explored how structured data can be modelled, stored and retrieved to support application requirements.
+
+Key Features
+- Entity Relationship Diagram (ERD) development.
+- Database structure and relationship modelling.
+- SQL queries for data retrieval and manipulation.
+- MongoDB database exploration.
+- Understanding relational and document-based data structures.
+Technologies & Tools
+- SQL – Querying and managing relational databases.
+- MongoDB – NoSQL database management.
+- ERD – Database modelling and visualisation.
+- Database Design – Structuring data and relationships.
+Key Takeaways
+
+Developed a strong foundation in database management, data modelling and query development. Gained practical experience in organising structured data and understanding different database architectures.
+
+5. AI-Powered ESG Report — Hackathon Project
+Category: Artificial Intelligence / Business Innovation
+Competition: NCS × Girls in Tech Hackathon
+Achievement: Runner-up
+Role: Team Contributor
+
+Project Overview
+
+A hackathon project exploring the application of artificial intelligence in Environmental, Social and Governance (ESG) reporting. The project focused on leveraging technology to support sustainability-related reporting and information analysis.
+
+Project Highlights
+- Identified challenges associated with ESG reporting.
+- Explored AI-driven approaches to sustainability reporting.
+- Collaborated on solution development.
+- Presented the proposed solution during the hackathon.
+Technologies & Tools
+
+To be updated based on the actual programming languages, AI models, platforms and tools used.
+
+Key Takeaways
+
+Strengthened experience in collaborative problem-solving, technology-driven innovation and developing solutions to business challenges. Gained exposure to the intersection of artificial intelligence, sustainability and business applications.
+
+Recommended project card metadata
+You can use this consistent format for every project:
+Field	Description
+Project Title	Name of the project
+Category	Development, Analytics, Innovation, etc.
+Year	Year completed
+Organisation	NUS, RP, OCBC, etc.
+Role	Your actual contribution
+Technologies	Languages, frameworks and tools
+Status	Completed / In Progress
+Links	GitHub, demonstration or case study

@@ -16,6 +16,10 @@
 
         <section class="project-hologram" aria-label="Project showcase">
 
+            <button class="more-details-button" id="moreDetailsButton" type="button">
+                More Details
+            </button>
+
             <div class="project-track">
 
                 <!-- Project 1 -->
@@ -151,49 +155,82 @@
 
 
             <!-- Carousel controls -->
-            <button
-                class="project-arrow project-prev"
-                type="button"
-                aria-label="Previous project"
-            >
+            <button class="project-arrow project-prev" type="button" aria-label="Previous project">
                 ←
             </button>
 
-            <button
-                class="project-arrow project-next"
-                type="button"
-                aria-label="Next project"
-            >
+            <button class="project-arrow project-next" type="button" aria-label="Next project">
                 →
             </button>
 
-            <div
-                class="project-dots"
-                aria-label="Project navigation"
-            ></div>
+            <div class="project-dots" aria-label="Project navigation"></div>
 
         </section>
 
     </main>
 
+    <aside class="project-details-overlay" id="projectDetailsPopup" aria-hidden="true">
+        <!-- Left screen -->
+        <div class="project-details-panel">
+
+            <button class="close-project-details" id="closeProjectDetails" type="button"
+                aria-label="Close project details">
+                ×
+            </button>
+
+            <span class="details-label">
+                PROJECT DETAILS
+            </span>
+
+            <h2 id="detailsTitle">
+                Get That Bag
+            </h2>
+
+            <div id="detailsContent">
+                Project details will appear here.
+            </div>
+
+        </div>
+
+
+        <!-- Right screen -->
+        <div class="project-info-panel">
+
+            <span class="details-label">
+                PROJECT INFORMATION
+            </span>
+
+            <div class="project-info-row">
+                <strong>Category</strong>
+                <span id="detailsCategory"></span>
+            </div>
+
+            <div class="project-info-row">
+                <strong>Institution</strong>
+                <span id="detailsInstitution"></span>
+            </div>
+
+            <div class="project-info-row">
+                <strong>Year</strong>
+                <span id="detailsYear"></span>
+            </div>
+
+            <div class="project-info-row">
+                <strong>Role</strong>
+                <span id="detailsRole"></span>
+            </div>
+
+        </div>
+    </aside>
 
     <!-- Navigation menu -->
     <nav class="game-menu">
 
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="menu-panel"
-        >
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menu-panel">
             ☰ Menu
         </button>
 
-        <div
-            class="menu-panel"
-            id="menu-panel"
-        >
+        <div class="menu-panel" id="menu-panel">
             <a href="./study.html">Study</a>
             <a href="./about.html">About Me</a>
             <a href="./projects.html">Projects</a>
@@ -270,6 +307,16 @@
                     dotIndex === index
                 );
             });
+
+            /*
+             * Update both side panels if the popup is open
+             */
+            if (
+                projectDetailsPopup &&
+                projectDetailsPopup.classList.contains("open")
+            ) {
+                updateProjectDetails();
+            }
         }
 
 
@@ -331,6 +378,282 @@
             }
         });
 
+        const moreDetailsButton =
+            document.getElementById("moreDetailsButton");
+
+        const projectDetailsPopup =
+            document.getElementById("projectDetailsPopup");
+
+        const closeProjectDetails =
+            document.getElementById("closeProjectDetails");
+
+        const detailsTitle =
+            document.getElementById("detailsTitle");
+
+        const detailsContent =
+            document.getElementById("detailsContent");
+
+        const projectDetails = [
+            {
+                title: "Get That Bag",
+
+                category:
+                    "Software Development / Financial Technology",
+
+                institution:
+                    "National University of Singapore",
+
+                year: "2026",
+
+                role: "Developer",
+
+                content: `
+            <h3>Project Overview</h3>
+
+            <p>
+                Get That Bag is a personal finance management application
+                designed to help users organise and monitor their finances
+                through expense tracking, budget management and financial
+                monitoring.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>User authentication</li>
+                <li>Financial dashboard</li>
+                <li>Expense recording and management</li>
+                <li>Dynamic expense categories</li>
+                <li>Budget creation and monitoring</li>
+                <li>Bill management</li>
+            </ul>
+
+            <h3>Technologies &amp; Tools</h3>
+
+            <p>
+                HTML · CSS · Git · GitHub
+            </p>
+        `
+            },
+
+            {
+                title: "Smart Campus Navigation",
+
+                category:
+                    "Mobile Application Development / Augmented Reality",
+
+                institution:
+                    "Republic Polytechnic",
+
+                year:
+                    "Lee Hsien Loong Smart Nation Competition",
+
+                role:
+                    "Project Developer",
+
+                content: `
+            <h3>Project Overview</h3>
+
+            <p>
+                An indoor navigation application developed to help users
+                navigate indoor environments through QR-code-based positioning
+                and augmented reality technology.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>QR-code scanning</li>
+                <li>Indoor navigation and wayfinding</li>
+                <li>Augmented reality navigation elements</li>
+                <li>Mobile application development</li>
+            </ul>
+
+            <h3>Technologies &amp; Tools</h3>
+
+            <p>
+                Android Studio · Unity · QR Codes · Java/Kotlin · C#
+            </p>
+        `
+            },
+
+            {
+                title: "QA Downtime Dashboard",
+
+                category:
+                    "Data Analytics / Process Automation",
+
+                institution:
+                    "OCBC",
+
+                year:
+                    "Process Improvement",
+
+                role:
+                    "Dashboard Development",
+
+                content: `
+            <h3>Project Overview</h3>
+
+            <p>
+                An Excel-based dashboard created to organise and monitor QA
+                downtime information and improve operational reporting.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Excel-based data organisation</li>
+                <li>Automated processes using VBA</li>
+                <li>Dashboard development</li>
+                <li>Structured downtime tracking</li>
+            </ul>
+
+            <h3>Technologies &amp; Tools</h3>
+
+            <p>
+                Microsoft Excel · VBA · Excel Formulas · Excel Charts
+            </p>
+        `
+            },
+
+            {
+                title: "Database Design & Management",
+
+                category:
+                    "Database Management / Data Modelling",
+
+                institution:
+                    "Republic Polytechnic",
+
+                year:
+                    "Database Systems · Distinction",
+
+                role:
+                    "Student Developer",
+
+                content: `
+            <h3>Project Overview</h3>
+
+            <p>
+                An academic database project focused on database design,
+                data organisation and database management using relational
+                and NoSQL database concepts.
+            </p>
+
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Entity Relationship Diagram development</li>
+                <li>Database structure modelling</li>
+                <li>SQL queries</li>
+                <li>MongoDB exploration</li>
+            </ul>
+
+            <h3>Technologies &amp; Tools</h3>
+
+            <p>
+                SQL · MongoDB · ERD · Database Design
+            </p>
+        `
+            },
+
+            {
+                title: "AI-Powered ESG Report",
+
+                category:
+                    "Artificial Intelligence / Business Innovation",
+
+                institution:
+                    "NCS × Girls in Tech Hackathon",
+
+                year:
+                    "Runner-up",
+
+                role:
+                    "Team Contributor",
+
+                content: `
+            <h3>Project Overview</h3>
+
+            <p>
+                A hackathon project exploring the application of artificial
+                intelligence in Environmental, Social and Governance reporting.
+            </p>
+
+            <h3>Project Highlights</h3>
+
+            <ul>
+                <li>Identified ESG reporting challenges</li>
+                <li>Explored AI-driven reporting approaches</li>
+                <li>Collaborated on solution development</li>
+                <li>Presented the proposed solution</li>
+            </ul>
+
+            <h3>Key Takeaways</h3>
+
+            <p>
+                Strengthened experience in collaborative problem-solving,
+                technology-driven innovation and developing solutions to
+                business challenges.
+            </p>
+        `
+            }
+        ];
+
+        function updateProjectDetails() {
+            const project =
+                projectDetails[currentProject];
+
+            detailsTitle.textContent =
+                project.title;
+
+            detailsContent.innerHTML =
+                project.content;
+
+            detailsCategory.textContent =
+                project.category;
+
+            detailsInstitution.textContent =
+                project.institution;
+
+            detailsYear.textContent =
+                project.year;
+
+            detailsRole.textContent =
+                project.role;
+        }
+
+        moreDetailsButton.addEventListener("click", () => {
+            updateProjectDetails();
+
+            projectDetailsPopup.classList.add("open");
+            projectDetailsPopup.setAttribute(
+                "aria-hidden",
+                "false"
+            );
+        });
+
+        closeProjectDetails.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            projectDetailsPopup.classList.remove("open");
+
+            projectDetailsPopup.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                projectDetailsPopup.classList.remove("open");
+                projectDetailsPopup.setAttribute(
+                    "aria-hidden",
+                    "true"
+                );
+            }
+        });
 
         /* Start on the first project */
         showProject(currentProject);

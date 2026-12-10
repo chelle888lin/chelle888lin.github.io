@@ -3313,3 +3313,575 @@ body {
     position: relative;
     top: -24px;
 }
+/* =====================================================
+   PROJECTS PAGE
+===================================================== */
+
+.projects-page {
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        url("./images/projects-room.webp")
+        center center / cover
+        no-repeat fixed;
+}
+
+.projects-room {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+}
+
+.project-hologram {
+    position: relative;
+    z-index: 2;
+
+    width: min(37vw, 760px);
+    height: min(43vh, 520px);
+
+    box-sizing: border-box;
+    overflow: visible;
+
+    color: #f2ffff;
+    text-align: center;
+
+    /* No dark overlay */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    pointer-events: auto;
+
+    transform: translateY(-15vh);
+}
+
+
+/* Remove extra coded hologram lines */
+.project-hologram::before,
+.project-hologram::after {
+    display: none;
+}
+
+
+/* Project slides */
+.project-track {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+}
+
+.project-slide {
+    display: none;
+
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+
+    margin: 0 auto;
+    padding-top: 10px;
+
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.project-slide.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    animation: projectAppear 0.4s ease both;
+}
+
+
+/* Project number */
+.project-number {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #e5ffff;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 9px #54eaff;
+}
+
+
+/* Category */
+.project-category {
+    max-width: 540px;
+    margin: 4px auto 8px;
+
+    color: #f0ffff;
+    font-size: clamp(0.8rem, 1.1vw, 0.98rem);
+    font-weight: bold;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+
+/* Project title */
+.project-slide h1 {
+    max-width: 560px;
+
+    margin: 4px auto 6px;
+
+    color: #ffffff;
+    font-size: clamp(1.4rem, 2.3vw, 2rem);
+    line-height: 1.08;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 10px #54eaff,
+        0 0 18px rgba(84, 234, 255, 0.65);
+}
+
+
+/* Project subtitle */
+.project-slide h2 {
+    max-width: 540px;
+
+    margin: 0 auto 12px;
+
+    color: #efffff;
+    font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+    line-height: 1.2;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+
+/* Project description */
+.project-slide p {
+    max-width: 500px;
+
+    margin: 7px auto;
+
+    color: #f5ffff;
+    font-size: clamp(0.82rem, 1.05vw, 1rem);
+    line-height: 1.3;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 7px #42dff5;
+}
+
+
+/* Project tools */
+.project-slide .project-tools {
+    max-width: 540px;
+
+    margin-top: 10px;
+
+    color: #b9f8ff;
+    font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+    font-weight: bold;
+    line-height: 1.35;
+
+    text-shadow:
+        0 0 4px #00303d,
+        0 0 8px #54eaff;
+}
+
+
+/* =====================================================
+   MORE DETAILS BUTTON
+===================================================== */
+
+.more-details-button {
+    position: absolute;
+    top: 8px;
+    left: 0px;
+    z-index: 10;
+
+    padding: 8px 13px;
+
+    color: #dfffff;
+    background: rgba(0, 0, 0, 0.823);
+    opacity: 1;
+
+    border: 1px solid rgba(145, 244, 255, 0.8);
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 7px rgba(75, 230, 255, 0.8),
+        inset 0 0 8px rgba(75, 230, 255, 0.15);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.more-details-button:hover {
+    background: rgba(0, 130, 155, 0.75);
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   ARROWS
+===================================================== */
+
+.project-arrow {
+    position: absolute;
+    top: 52%;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    color: #e5ffff;
+    background: rgba(0, 95, 115, 0.38);
+
+    border: 1px solid #8cf1ff;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 8px #54eaff,
+        0 0 16px rgba(84, 234, 255, 0.65);
+
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+}
+
+.project-arrow:hover {
+    background: rgba(0, 160, 185, 0.55);
+}
+
+.project-prev {
+    left: -12px;
+}
+
+.project-next {
+    right: -12px;
+}
+
+
+/* =====================================================
+   NAVIGATION DOTS
+===================================================== */
+
+.project-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    z-index: 5;
+
+    display: flex;
+    gap: 8px;
+
+    transform: translateX(-50%);
+}
+
+.project-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+
+    background: rgba(185, 246, 255, 0.3);
+
+    border: 1px solid #9df6ff;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.project-dot.active {
+    background: #bafaff;
+
+    box-shadow:
+        0 0 7px #ffffff,
+        0 0 14px #54eaff;
+}
+
+
+/* =====================================================
+   PROJECT DETAILS POPUP
+===================================================== */
+.project-details-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 3vw;
+    box-sizing: border-box;
+
+    background: transparent;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.project-details-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    /* Allows clicks to pass through to the main hologram */
+    pointer-events: none;
+}
+
+
+/* Hologram side screens */
+.project-details-panel,
+.project-info-panel {
+    position: relative;
+
+    width: min(290px, 20vw);
+    height: min(62vh, 540px);
+    padding: 28px 24px;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    color: #eaffff;
+
+    background:
+        linear-gradient(
+            rgba(0, 45, 65, 0.9),
+            rgba(0, 92, 110, 0.8)
+        );
+
+    border: 1px solid rgba(125, 242, 255, 0.95);
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 12px #54eaff,
+        0 0 30px rgba(84, 234, 255, 0.6),
+        inset 0 0 24px rgba(84, 234, 255, 0.2);
+
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.35s ease;
+}
+
+.project-details-overlay.open
+.project-details-panel,
+
+.project-details-overlay.open
+.project-info-panel {
+    transform: translateY(0) scale(1);
+}
+
+
+/* Left panel */
+.project-details-panel {
+    margin-left: 0;
+}
+
+
+/* Right panel */
+.project-info-panel {
+    margin-right: 0;
+}
+
+
+/* Hologram scan lines */
+.project-details-panel::before,
+.project-info-panel::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    opacity: 0.25;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 5px,
+        rgba(180, 250, 255, 0.2) 6px
+    );
+}
+
+.project-details-panel > *,
+.project-info-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Popup headings */
+.details-label {
+    display: block;
+    margin-bottom: 15px;
+
+    color: #9df6ff;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+
+    text-shadow:
+        0 0 5px #002832,
+        0 0 12px #54eaff;
+}
+
+.project-details-panel h2 {
+    margin: 0 0 20px;
+
+    color: #ffffff;
+    font-size: 1.45rem;
+    line-height: 1.15;
+
+    text-shadow:
+        0 0 5px #002832,
+        0 0 12px #54eaff;
+}
+
+.project-details-panel h3 {
+    margin: 20px 0 8px;
+
+    color: #9df6ff;
+    font-size: 0.95rem;
+}
+
+.project-details-panel p,
+.project-details-panel li {
+    color: #eaffff;
+    font-size: 0.83rem;
+    line-height: 1.45;
+
+    text-shadow: 0 0 5px #002832;
+}
+
+.project-details-panel ul {
+    padding-left: 18px;
+}
+
+
+/* Information rows */
+.project-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid rgba(150, 245, 255, 0.3);
+}
+
+.project-info-row strong {
+    color: #9df6ff;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.project-info-row span {
+    color: #ffffff;
+    font-size: 0.85rem;
+    line-height: 1.4;
+
+    text-shadow:
+        0 0 5px #002832,
+        0 0 8px #54eaff;
+}
+
+
+/* Close button */
+.close-project-details {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+
+    width: 28px;
+    height: 28px;
+
+    color: #dfffff;
+    background: rgba(0, 55, 75, 0.8);
+
+    border: 1px solid #9df6ff;
+    border-radius: 50%;
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    box-shadow: 0 0 8px #54eaff;
+}
+
+.close-project-details:hover {
+    color: #073744;
+    background: #bafaff;
+}
+
+
+/* Smaller screens */
+@media (max-width: 1100px) {
+    .project-details-overlay {
+        padding: 0 1.5vw;
+    }
+
+    .project-details-panel,
+    .project-info-panel {
+        width: min(250px, 22vw);
+    }
+}
+
+@media (max-width: 900px) {
+    .project-details-overlay {
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+
+        padding: 25px;
+        overflow-y: auto;
+    }
+
+    .project-details-panel,
+    .project-info-panel {
+        width: min(88vw, 390px);
+        height: auto;
+        min-height: 0;
+        max-height: 45vh;
+    }
+}
+
+.project-details-panel {
+    pointer-events: auto;
+}
+
+.close-project-details {
+    position: absolute;
+    z-index: 999;
+
+    pointer-events: auto;
+    cursor: pointer;
+}
